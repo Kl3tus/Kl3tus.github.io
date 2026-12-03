@@ -105,6 +105,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
             margin-bottom: 24px;
             padding-bottom: 16px;
             border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -148,6 +150,14 @@
         li {
             margin-bottom: 8px;
         }
+        code {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+        }
         .highlight-box {
             background: rgba(0, 112, 243, 0.08);
             border-left: 4px solid var(--accent-cyan);
@@ -181,18 +191,49 @@
         <h1>Privacy Policy</h1>
         <div class="meta-line">
             <span><strong>Developer:</strong> Solid Take Games</span>
-            <span><strong>Last Updated:</strong> November 2, 2026</span>
+            <span><strong>Last Updated:</strong> December 3, 2026</span>
             <span><strong>Contact:</strong> solidtakegames@gmail.com</span>
         </div>
 
         <div class="highlight-box">
-            <strong>Privacy-First Commitment:</strong> Solid Take Games develops offline-first, privacy-respecting mobile experiences. Our applications perform core 3D computations, sensor capture, and progression saving strictly on your physical device. We never transmit your personal scans, photos, or private files to any cloud or external servers.
+            <strong>Privacy-First Commitment:</strong> Solid Take Games develops offline-first, privacy-respecting mobile experiences. Our applications perform core 3D computations, audio processing, sensor capture, and progression saving strictly on your physical device. We never transmit your personal scans, audio recordings, photos, or private files to any cloud or external servers.
         </div>
 
         <div class="app-nav">
-            <a href="#texturesnap" class="nav-btn active">TextureSnap: 3D Scanner &amp; PBR</a>
+            <a href="#deck90" class="nav-btn active">Deck90: Offline Cassette Deck</a>
+            <a href="#texturesnap" class="nav-btn">TextureSnap: 3D Scanner &amp; PBR</a>
             <a href="#orbitalslice" class="nav-btn">Orbital Slice: Space Roguelite</a>
             <a href="#general" class="nav-btn">General Publisher Terms</a>
+        </div>
+
+        <!-- DECK90 SECTION -->
+        <div class="app-card" id="deck90">
+            <div class="app-card-header">
+                <div class="app-title">Deck90: Offline Cassette Deck</div>
+                <div class="app-badge">com.solidtakegames.deck90</div>
+            </div>
+
+            <h2>1. Zero Data Collection</h2>
+            <p><strong>Deck90</strong> is a <strong>100% offline</strong> audio application. We do not collect, store, transmit, sell, or share any personal data, usage analytics, crash telemetry, advertising identifiers, or audio recordings.</p>
+            <ul>
+                <li><strong>No Internet Permission:</strong> Deck90 does not declare <code>android.permission.INTERNET</code> or <code>android.permission.ACCESS_NETWORK_STATE</code>. The app cannot send or receive data over any network.</li>
+                <li><strong>No Accounts or Cloud Services:</strong> Deck90 requires no login, registration, subscription, or cloud storage.</li>
+                <li><strong>No Third-Party Tracking or Ad SDKs:</strong> Deck90 contains zero advertising SDKs, zero analytics libraries, and zero third-party telemetry packages.</li>
+            </ul>
+
+            <h2>2. Device Permissions &amp; Local Access</h2>
+            <p>Deck90 requests only the minimum on-device permissions strictly needed for core audio functionality:</p>
+            <ul>
+                <li><strong>Microphone (<code>RECORD_AUDIO</code> &mdash; Optional, Runtime Only):</strong> Requested only when you tap the Record button to capture live audio from your device microphone or connected USB audio interface. All recorded audio stays strictly in your device's private cache until you choose to export it locally.</li>
+                <li><strong>Local Folders &amp; Files (Storage Access Framework):</strong> Deck90 uses Android's zero-permission Storage Access Framework (<code>OpenDocumentTree</code>, <code>OpenDocument</code>, <code>CreateDocument</code>) so you explicitly choose which local audio files or folders to open and where to save exported WAV/FLAC files. Deck90 does not request broad storage permissions.</li>
+                <li><strong>Foreground Media Playback &amp; Notifications (<code>FOREGROUND_SERVICE</code>, <code>POST_NOTIFICATIONS</code>):</strong> Used solely to keep audio playing or recording reliably while the screen is locked and to display standard local media transport controls.</li>
+            </ul>
+
+            <h2>3. Local Preferences, Temporary Cache &amp; Deletion</h2>
+            <p>Deck90 stores your interface preferences (such as selected tape shell, DSP knob positions, haptic toggle, and your last mounted SAF folder URI) locally on your device using Android DataStore. Temporary decoded PCM tape buffers are stored inside the app's private cache directory and automatically deleted when replaced, when app data is cleared, or when the app is uninstalled.</p>
+
+            <h2>4. Children's Privacy</h2>
+            <p>Because Deck90 operates entirely offline and collects zero data of any kind, it does not knowingly or unknowingly collect personal information from children under 13 or any other user.</p>
         </div>
 
         <!-- TEXTURESNAP SECTION -->
@@ -252,7 +293,7 @@
             </div>
 
             <h2>Third-Party Services</h2>
-            <p>Our applications integrate trusted third-party services that operate under their respective privacy policies:</p>
+            <p>Where applicable (for ad-supported or in-app-purchase titles), our applications integrate trusted third-party services that operate under their respective privacy policies. Strictly offline upfront-paid apps such as Deck90 do not include these SDKs.</p>
             <ul>
                 <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Play Services Privacy Policy</a></li>
                 <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">Google AdMob Policy &amp; Privacy Overview</a></li>
