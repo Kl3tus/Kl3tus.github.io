@@ -4,65 +4,78 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solid Take Games | Official Developer Portal</title>
-    <meta name="description" content="Solid Take Games - Creators of TextureSnap: 3D Scanner &amp; PBR Studio, tactical watchfaces, and interactive mobile apps.">
+    <meta name="description" content="Solid Take Games — Offline-first Android apps, Wear OS utilities, Watch Face Format dials, and indie games including Deck90, TextureSnap, Brine Tycoon, Orbital Slice, Reader 4 Wear, and Dpi Changer for WearOS.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-dark: #0a0c10;
-            --bg-card: #131720;
+            --bg-card: #121620;
+            --bg-card-hover: #171d2b;
             --border-card: #222938;
             --accent-cyan: #00e5ff;
             --accent-green: #00ff88;
+            --accent-amber: #ffaa00;
             --accent-blue: #0070f3;
             --text-main: #f0f3f6;
-            --text-muted: #8b949e;
+            --text-muted: #94a3b8;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-dark);
+            background: radial-gradient(circle at 50% -10%, rgba(0, 112, 243, 0.16), transparent 55%), var(--bg-dark);
             color: var(--text-main);
             line-height: 1.6;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
-        .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; width: 100%; }
         header {
-            padding: 32px 0;
+            padding: 24px 0;
             border-bottom: 1px solid rgba(255,255,255,0.06);
+            backdrop-filter: blur(10px);
         }
         .header-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
         }
-        .logo-group { display: flex; align-items: center; gap: 14px; }
+        .logo-group { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
         .logo-badge {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             border-radius: 12px;
             background: linear-gradient(135deg, #00e5ff 0%, #0070f3 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
-            box-shadow: 0 4px 16px rgba(0, 229, 255, 0.3);
+            box-shadow: 0 4px 16px rgba(0, 229, 255, 0.25);
+            flex-shrink: 0;
         }
-        .logo-title { font-weight: 800; font-size: 20px; letter-spacing: -0.5px; }
+        .logo-title { font-weight: 800; font-size: 19px; letter-spacing: -0.4px; }
+        .logo-sub { font-size: 12px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+        }
         .nav-links a {
             color: var(--text-muted);
             text-decoration: none;
-            margin-left: 24px;
             font-size: 14px;
             font-weight: 500;
+            white-space: nowrap;
             transition: color 0.2s;
         }
         .nav-links a:hover { color: var(--accent-cyan); }
+
         .hero {
-            padding: 80px 0 60px;
+            padding: 68px 0 48px;
             text-align: center;
         }
         .pill {
@@ -70,78 +83,215 @@
             align-items: center;
             gap: 8px;
             padding: 6px 16px;
-            border-radius: 30px;
+            border-radius: 999px;
             background: rgba(0, 229, 255, 0.1);
             border: 1px solid rgba(0, 229, 255, 0.25);
             color: var(--accent-cyan);
             font-size: 13px;
             font-weight: 600;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
         .hero h1 {
-            font-size: 48px;
+            font-size: clamp(32px, 5vw, 50px);
             font-weight: 800;
-            letter-spacing: -1.5px;
+            letter-spacing: -1.4px;
+            line-height: 1.12;
             margin-bottom: 18px;
             background: linear-gradient(180deg, #ffffff 0%, #a5b4fc 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .hero p {
-            max-width: 640px;
-            margin: 0 auto 36px;
+            max-width: 680px;
+            margin: 0 auto 32px;
             color: var(--text-muted);
-            font-size: 18px;
+            font-size: 17px;
         }
         .btn-group {
             display: flex;
             justify-content: center;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
         }
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 14px 28px;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
             border-radius: 10px;
             font-weight: 600;
             text-decoration: none;
-            font-size: 15px;
-            transition: transform 0.15s, box-shadow 0.15s;
+            font-size: 14px;
+            transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
         }
         .btn:hover { transform: translateY(-2px); }
         .btn-primary {
             background: linear-gradient(135deg, #00e5ff 0%, #0070f3 100%);
-            color: #000;
+            color: #03101a;
             font-weight: 700;
-            box-shadow: 0 4px 20px rgba(0, 229, 255, 0.35);
+            box-shadow: 0 4px 20px rgba(0, 229, 255, 0.3);
         }
         .btn-secondary {
             background: var(--bg-card);
             border: 1px solid var(--border-card);
             color: var(--text-main);
         }
+        .btn-secondary:hover { border-color: rgba(0, 229, 255, 0.45); }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 36px 0 22px;
+        }
+        .section-head h2 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+        }
+        .section-head p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-bottom: 44px;
+        }
+        @media (max-width: 760px) {
+            .apps-grid { grid-template-columns: 1fr; }
+        }
+        .app-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+        }
+        .app-card:hover {
+            border-color: rgba(0, 229, 255, 0.4);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+        .app-card-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .app-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: #0b0f19;
+            flex-shrink: 0;
+        }
+        .app-icon-svg {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            flex-shrink: 0;
+        }
+        .app-meta { min-width: 0; }
+        .app-tag {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+            background: rgba(0, 229, 255, 0.12);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 229, 255, 0.24);
+        }
+        .app-tag.new {
+            background: rgba(0, 255, 136, 0.12);
+            color: var(--accent-green);
+            border-color: rgba(0, 255, 136, 0.28);
+        }
+        .app-tag.wear {
+            background: rgba(255, 170, 0, 0.12);
+            color: var(--accent-amber);
+            border-color: rgba(255, 170, 0, 0.28);
+        }
+        .app-card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.25;
+            color: #ffffff;
+        }
+        .app-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .spec-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .spec-chip {
+            font-size: 12px;
+            color: #cbd5e1;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            padding: 4px 10px;
+        }
+        .card-actions {
+            margin-top: auto;
+            padding-top: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn-sm {
+            padding: 9px 16px;
+            font-size: 13px;
+            border-radius: 8px;
+        }
+
         .features {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            padding: 40px 0 80px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            padding: 8px 0 68px;
+        }
+        @media (max-width: 960px) {
+            .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 560px) {
+            .features { grid-template-columns: 1fr; }
         }
         .feature-card {
             background: var(--bg-card);
             border: 1px solid var(--border-card);
             border-radius: 16px;
-            padding: 28px;
+            padding: 22px;
             transition: border-color 0.2s;
         }
         .feature-card:hover { border-color: rgba(0, 229, 255, 0.4); }
-        .feature-icon { font-size: 32px; margin-bottom: 16px; }
-        .feature-card h3 { font-size: 19px; margin-bottom: 10px; font-weight: 700; }
-        .feature-card p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+        .feature-icon { font-size: 26px; margin-bottom: 12px; }
+        .feature-card h3 { font-size: 16px; margin-bottom: 8px; font-weight: 700; }
+        .feature-card p { color: var(--text-muted); font-size: 13.5px; line-height: 1.55; }
+
         footer {
             margin-top: auto;
-            padding: 40px 0;
+            padding: 36px 0;
             border-top: 1px solid rgba(255,255,255,0.06);
             color: var(--text-muted);
             font-size: 14px;
@@ -154,12 +304,21 @@
 <body>
     <header>
         <div class="container header-content">
-            <div class="logo-group">
-                <div class="logo-badge">⚡</div>
-                <div class="logo-title">Solid Take Games</div>
-            </div>
-            <nav class="nav-links">
-                <a href="#features">Features</a>
+            <a href="/" class="logo-group">
+                <div class="logo-badge" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="#03101a"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="logo-title">Solid Take Games</div>
+                    <div class="logo-sub">Android &bull; Wear OS &bull; Offline-First</div>
+                </div>
+            </a>
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="#apps">Apps &amp; Games</a>
+                <a href="#wearos">Wear OS</a>
+                <a href="#features">TextureSnap</a>
                 <a href="/privacy-policy.html">Privacy Policy</a>
                 <a href="mailto:solidtakegames@gmail.com">Contact</a>
             </nav>
@@ -168,35 +327,245 @@
 
     <main class="container">
         <section class="hero">
-            <div class="pill">✨ Latest Release v1.0.6 Live on Google Play</div>
-            <h1>TextureSnap: 3D Scanner &amp; PBR Studio</h1>
-            <p>Transform any physical surface or object into game-ready 3D models and physically-based rendering (PBR) texture maps entirely on your mobile device.</p>
+            <div class="pill">New Release: Deck90 &bull; TextureSnap v1.0.24 Live</div>
+            <h1>Offline-First Tools, Indie Games &amp; Wear OS Craft</h1>
+            <p>Independent studio building zero-bloat mobile instruments, 3D PBR capture studios, roguelite arcade action, and native Wear OS utilities &amp; Watch Face Format dials.</p>
             <div class="btn-group">
-                <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.texturesnap" class="btn btn-primary" target="_blank" rel="noopener">Get it on Google Play</a>
-                <a href="/privacy-policy.html" class="btn btn-secondary">Privacy Policy</a>
+                <a href="#apps" class="btn btn-primary">Explore Apps &amp; Games</a>
+                <a href="#wearos" class="btn btn-secondary">Wear OS Collection</a>
+                <a href="/privacy-policy.html" class="btn btn-secondary">Privacy Policies</a>
             </div>
         </section>
 
-        <section id="features" class="features">
-            <div class="feature-card">
-                <div class="feature-icon">📸</div>
-                <h3>AR Photogrammetry 3D Scanning</h3>
-                <p>On-device point-cloud capture and Delaunay surface reconstruction with real-time AR orbit guidance and 16 KB memory page size support.</p>
+        <!-- MOBILE APPS & GAMES (2x2 balanced grid) -->
+        <section id="apps">
+            <div class="section-head">
+                <div>
+                    <h2>Mobile Apps &amp; Games</h2>
+                    <p>Built for Android phones &amp; tablets &mdash; fast, tactile, and privacy-respecting.</p>
+                </div>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">🎨</div>
-                <h3>Full PBR Map Generation</h3>
-                <p>Instantly extract Tangent Normal, Roughness, Specular, and Ambient Occlusion cavity shading from single captures or photos.</p>
+
+            <div class="apps-grid">
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/deck90.jpg" alt="Deck90 app icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag new">NEW &bull; 100% OFFLINE</span>
+                            <h3>Deck90: Offline Tape Deck</h3>
+                        </div>
+                    </div>
+                    <p>Offline cassette deck, varispeed lo-fi DSP, field recorder, and lossless WAV/FLAC export with zero ads and zero network permissions.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">Type I / II / IV Shells</span>
+                        <span class="spec-chip">&plusmn;12st Varispeed</span>
+                        <span class="spec-chip">16/24-bit WAV &amp; FLAC</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.deck90" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#deck90" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/texturesnap.png" alt="TextureSnap app icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag">UPDATED v1.0.24</span>
+                            <h3>TextureSnap: 3D Scanner &amp; PBR</h3>
+                        </div>
+                    </div>
+                    <p>Transform physical surfaces and objects into game-ready 3D meshes, Normal/Roughness/AO PBR maps, and PoT texture atlases entirely on-device.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">AR Photogrammetry</span>
+                        <span class="spec-chip">PBR Map Studio</span>
+                        <span class="spec-chip">16 KB Aligned</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.texturesnap" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#texturesnap" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/brinetycoon.png" alt="Brine Tycoon app icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag new">ZERO ADS &bull; OFFLINE SIM</span>
+                            <h3>Brine Tycoon</h3>
+                        </div>
+                    </div>
+                    <p>Hatch, aquascape, and breed Sea Monkeys in a living brine observatory with real-time water chemistry, 2.6x macro zoom, and selective genetics.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">Water Chemistry</span>
+                        <span class="spec-chip">7 Legendary Species</span>
+                        <span class="spec-chip">Calm Mode</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.brinetycoon" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/brine-tycoon-privacy/" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <div class="app-icon-svg" style="background: linear-gradient(135deg, #1b1035 0%, #091d36 100%);" aria-hidden="true">
+                            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                                <circle cx="18" cy="18" r="12" stroke="#00e5ff" stroke-width="2" stroke-dasharray="6 4"/>
+                                <polygon points="18,9 22,18 18,22 14,18" fill="#00ff88"/>
+                                <circle cx="29" cy="14" r="3" fill="#ff3b6b"/>
+                                <circle cx="8" cy="23" r="2.5" fill="#00e5ff"/>
+                            </svg>
+                        </div>
+                        <div class="app-meta">
+                            <span class="app-tag">ARCADE ROGUELITE</span>
+                            <h3>Orbital Slice: Space Roguelite</h3>
+                        </div>
+                    </div>
+                    <p>Slice alien swarms with orbiting plasma blades using single-finger touch controls across 6 game modes, 24 augments, and 8 pilot chassis.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">6 Game Modes</span>
+                        <span class="spec-chip">Talent Lab</span>
+                        <span class="spec-chip">Vector Synth OST</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidxgames.orbitalslice" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#orbitalslice" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">🧊</div>
-                <h3>OpenGL ES 3D Profiler</h3>
-                <p>Inspect meshes in real-time with Lit, Wireframe, Normal Map, and Point Cloud shaders, complete with 5-cube material exhibition previews.</p>
+        </section>
+
+        <!-- WEAR OS SUITE (2x2 balanced grid) -->
+        <section id="wearos">
+            <div class="section-head">
+                <div>
+                    <h2>Wear OS Apps &amp; Watch Faces</h2>
+                    <p>Standalone smartwatch tools and native Watch Face Format dials.</p>
+                </div>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">🧩</div>
-                <h3>Texture Atlas Builder</h3>
-                <p>Seamlessly pack multi-texture sets into power-of-two (PoT) UV sprite sheets (up to 4096x4096) optimized for Unity, Unreal Engine, and Godot.</p>
+
+            <div class="apps-grid">
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <div class="app-icon-svg" style="background: linear-gradient(135deg, #162238 0%, #0e1726 100%);" aria-hidden="true">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                        </div>
+                        <div class="app-meta">
+                            <span class="app-tag wear">WEAR OS E-READER</span>
+                            <h3>Reader 4 Wear</h3>
+                        </div>
+                    </div>
+                    <p>Standalone wrist e-reader supporting EPUB, PDF, HTML, RTF, FB2, and TXT with gyro tilt scrolling, Wear OS Tiles, and synced TTS audio.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">EPUB / PDF / FB2</span>
+                        <span class="spec-chip">Gyro &amp; Auto-Scroll</span>
+                        <span class="spec-chip">TTS Mode</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.read4wear" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#read4wear" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/dpichanger.png" alt="Dpi Changer for WearOS app icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag wear">WEAR OS UTILITY</span>
+                            <h3>Dpi Changer for WearOS</h3>
+                        </div>
+                    </div>
+                    <p>Scale global or per-app display density directly on your smartwatch with Shizuku, Local Wireless ADB, and a 10-second safety auto-revert.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">Global &amp; Per-App DPI</span>
+                        <span class="spec-chip">Shizuku &amp; ADB</span>
+                        <span class="spec-chip">10s Auto-Revert</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.dpichangerwear" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#dpichanger" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <div class="app-icon-svg" style="background: linear-gradient(135deg, #2a121b 0%, #102418 100%);" aria-hidden="true">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff6b8b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9"/>
+                            </svg>
+                        </div>
+                        <div class="app-meta">
+                            <span class="app-tag wear">WATCH FACE FORMAT</span>
+                            <h3>Animated Christmas Cute</h3>
+                        </div>
+                    </div>
+                    <p>Universal Wear OS Watch Face Format holiday dial with animated snowfall, digital &amp; analog AOD, Christmas countdown, and complications.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">WFF Native</span>
+                        <span class="spec-chip">Holiday Countdown</span>
+                        <span class="spec-chip">Custom Complications</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtake.christmasanimated" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#christmasanimated" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/militarywatchface.png" alt="Tactical Field Military Watch icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag wear">WATCH FACE FORMAT</span>
+                            <h3>Tactical Field Military Watch</h3>
+                        </div>
+                    </div>
+                    <p>Hybrid pilot &amp; field watch face built with Google Watch Face Format featuring 5 tactical lume themes, sweeping seconds, and OPR-safe AOD.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">5 Lume Themes</span>
+                        <span class="spec-chip">Hybrid Analog + LCD</span>
+                        <span class="spec-chip">2 Complications</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.militarywatchface" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Google Play Listing</a>
+                        <a href="/privacy-policy.html#militarywatchface" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- TEXTURESNAP DEEP-DIVE HIGHLIGHTS (4-col desktop, 2x2 tablet, 1-col mobile) -->
+        <section id="features">
+            <div class="section-head">
+                <div>
+                    <h2>TextureSnap Studio Highlights</h2>
+                    <p>Latest v1.0.24 production capabilities built for mobile 3D &amp; game asset workflows.</p>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">&#128248;</div>
+                    <h3>AR Photogrammetry 3D Scanning</h3>
+                    <p>On-device point-cloud capture and Delaunay surface reconstruction with real-time AR orbit guidance and 16 KB page-size support.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#127912;</div>
+                    <h3>Full PBR Map Generation</h3>
+                    <p>Extract Tangent Normal, Roughness, Specular, and Ambient Occlusion maps from single captures or imported photos.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#129482;</div>
+                    <h3>OpenGL ES 3D Profiler</h3>
+                    <p>Inspect meshes in real-time with Lit, Wireframe, Normal Map, and Point Cloud shaders plus material exhibition previews.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#129513;</div>
+                    <h3>Texture Atlas Builder</h3>
+                    <p>Pack multi-texture sets into power-of-two UV sprite sheets up to 4096&times;4096 for Unity, Unreal Engine, and Godot.</p>
+                </div>
             </div>
         </section>
     </main>

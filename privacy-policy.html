@@ -24,16 +24,27 @@
             background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.7;
-            padding: 40px 20px;
+            padding: 32px 16px;
         }
         .container {
-            max-width: 860px;
+            max-width: 900px;
             margin: 0 auto;
             background: var(--surface-color);
             border: 1px solid var(--border-color);
             border-radius: 16px;
-            padding: 48px;
+            padding: 40px;
             box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        @media (max-width: 640px) {
+            .container { padding: 24px 18px; }
+        }
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
         }
         .header-badge {
             display: inline-flex;
@@ -46,9 +57,13 @@
             padding: 6px 16px;
             font-size: 13px;
             font-weight: 600;
-            margin-bottom: 20px;
             letter-spacing: 0.5px;
             text-transform: uppercase;
+        }
+        .back-link {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-cyan);
         }
         h1 {
             font-size: 32px;
@@ -60,12 +75,12 @@
         .meta-line {
             color: var(--text-muted);
             font-size: 14px;
-            margin-bottom: 32px;
-            padding-bottom: 24px;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
             border-bottom: 1px solid var(--border-color);
             display: flex;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 16px 24px;
         }
         .meta-line span {
             display: flex;
@@ -74,18 +89,18 @@
         }
         .app-nav {
             display: flex;
-            gap: 12px;
-            margin-bottom: 36px;
+            gap: 10px;
+            margin-bottom: 32px;
             flex-wrap: wrap;
         }
         .nav-btn {
             background: var(--tag-bg);
             border: 1px solid var(--border-color);
             color: var(--text-main);
-            padding: 10px 20px;
+            padding: 8px 14px;
             border-radius: 8px;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             transition: all 0.2s ease;
         }
@@ -93,13 +108,18 @@
             background: var(--accent-blue);
             border-color: var(--accent-cyan);
             color: #ffffff;
+            text-decoration: none;
         }
         .app-card {
             background: rgba(11, 15, 25, 0.7);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 32px;
-            margin-bottom: 40px;
+            padding: 28px;
+            margin-bottom: 32px;
+            scroll-margin-top: 24px;
+        }
+        @media (max-width: 640px) {
+            .app-card { padding: 20px 16px; }
         }
         .app-card-header {
             display: flex;
@@ -107,12 +127,12 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
             border-bottom: 1px solid rgba(255,255,255,0.08);
         }
         .app-title {
-            font-size: 22px;
+            font-size: 21px;
             font-weight: 700;
             color: var(--accent-cyan);
         }
@@ -125,31 +145,29 @@
             font-family: 'JetBrains Mono', monospace;
         }
         h2 {
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 700;
             color: #ffffff;
-            margin-top: 28px;
-            margin-bottom: 14px;
+            margin-top: 24px;
+            margin-bottom: 10px;
         }
         h3 {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
             color: #e2e8f0;
-            margin-top: 20px;
-            margin-bottom: 10px;
+            margin-top: 16px;
+            margin-bottom: 8px;
         }
         p, li {
             color: var(--text-muted);
             font-size: 15px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         ul {
-            padding-left: 24px;
-            margin-bottom: 16px;
+            padding-left: 22px;
+            margin-bottom: 14px;
         }
-        li {
-            margin-bottom: 8px;
-        }
+        li { margin-bottom: 8px; }
         code {
             background: #1e293b;
             color: #e2e8f0;
@@ -163,7 +181,7 @@
             border-left: 4px solid var(--accent-cyan);
             padding: 16px 20px;
             border-radius: 6px;
-            margin: 20px 0;
+            margin: 18px 0 24px;
             color: #e2e8f0;
             font-size: 14px;
         }
@@ -172,11 +190,9 @@
             text-decoration: none;
             transition: color 0.2s ease;
         }
-        a:hover {
-            text-decoration: underline;
-        }
+        a:hover { text-decoration: underline; }
         .footer {
-            margin-top: 48px;
+            margin-top: 40px;
             padding-top: 24px;
             border-top: 1px solid var(--border-color);
             text-align: center;
@@ -187,29 +203,37 @@
 </head>
 <body>
     <div class="container">
-        <div class="header-badge">Official Privacy Documentation</div>
+        <div class="top-row">
+            <div class="header-badge">Official Privacy Documentation</div>
+            <a href="/" class="back-link">&larr; Back to Developer Portal</a>
+        </div>
         <h1>Privacy Policy</h1>
         <div class="meta-line">
             <span><strong>Developer:</strong> Solid Take Games</span>
-            <span><strong>Last Updated:</strong> December 3, 2026</span>
+            <span><strong>Last Updated:</strong> December 9, 2026</span>
             <span><strong>Contact:</strong> solidtakegames@gmail.com</span>
         </div>
 
         <div class="highlight-box">
-            <strong>Privacy-First Commitment:</strong> Solid Take Games develops offline-first, privacy-respecting mobile experiences. Our applications perform core 3D computations, audio processing, sensor capture, and progression saving strictly on your physical device. We never transmit your personal scans, audio recordings, photos, or private files to any cloud or external servers.
+            <strong>Privacy-First Commitment:</strong> Solid Take Games develops offline-first, privacy-respecting mobile and Wear OS experiences. Our applications perform core 3D computations, audio processing, display density utilities, reading, watch face rendering, and progression saving strictly on your physical device. We never sell personal data or transmit private scans, audio recordings, files, or screen contents to external servers.
         </div>
 
-        <div class="app-nav">
-            <a href="#deck90" class="nav-btn active">Deck90: Offline Cassette Deck</a>
-            <a href="#texturesnap" class="nav-btn">TextureSnap: 3D Scanner &amp; PBR</a>
-            <a href="#orbitalslice" class="nav-btn">Orbital Slice: Space Roguelite</a>
-            <a href="#general" class="nav-btn">General Publisher Terms</a>
+        <div class="app-nav" aria-label="Application privacy sections">
+            <a href="#deck90" class="nav-btn">Deck90</a>
+            <a href="#texturesnap" class="nav-btn">TextureSnap</a>
+            <a href="#brinetycoon" class="nav-btn">Brine Tycoon</a>
+            <a href="#orbitalslice" class="nav-btn">Orbital Slice</a>
+            <a href="#read4wear" class="nav-btn">Reader 4 Wear</a>
+            <a href="#dpichanger" class="nav-btn">Dpi Changer for WearOS</a>
+            <a href="#militarywatchface" class="nav-btn">Tactical Field Military Watch</a>
+            <a href="#christmasanimated" class="nav-btn">Animated Christmas Cute</a>
+            <a href="#general" class="nav-btn">General Terms</a>
         </div>
 
         <!-- DECK90 SECTION -->
         <div class="app-card" id="deck90">
             <div class="app-card-header">
-                <div class="app-title">Deck90: Offline Cassette Deck</div>
+                <div class="app-title">Deck90: Offline Tape Deck</div>
                 <div class="app-badge">com.solidtakegames.deck90</div>
             </div>
 
@@ -268,6 +292,22 @@
             <p>Because all scanned textures and exported OBJ/PNG files reside locally on your device, you have complete control over data deletion. Removing the app or clearing its data permanently deletes all local scans.</p>
         </div>
 
+        <!-- BRINE TYCOON SECTION -->
+        <div class="app-card" id="brinetycoon">
+            <div class="app-card-header">
+                <div class="app-title">Brine Tycoon</div>
+                <div class="app-badge">com.solidtakegames.brinetycoon</div>
+            </div>
+
+            <h2>1. 100% Offline Simulation &amp; Zero Data Collection</h2>
+            <p><strong>Brine Tycoon</strong> is a strictly offline virtual brine observatory and selective breeding simulation. We do not collect, transmit, store, or sell personal information, analytics, crash logs, or advertising identifiers.</p>
+            <ul>
+                <li><strong>Zero Ads &amp; Zero Tracking:</strong> Brine Tycoon contains no advertising SDKs, no third-party telemetry, and no user accounts.</li>
+                <li><strong>Local Save Data Only:</strong> Tank water chemistry, colony biology, unlocked aquascape decor, selective genetics, and Species Codex progress are saved locally in private device storage. Clearing app data or uninstalling removes all save data.</li>
+                <li><strong>Standalone Policy Page:</strong> Also published at <a href="https://kl3tus.github.io/brine-tycoon-privacy/" target="_blank" rel="noopener">kl3tus.github.io/brine-tycoon-privacy/</a>.</li>
+            </ul>
+        </div>
+
         <!-- ORBITAL SLICE SECTION -->
         <div class="app-card" id="orbitalslice">
             <div class="app-card-header">
@@ -279,10 +319,75 @@
             <p><strong>Orbital Slice: Space Roguelite</strong> is an arcade action experience that requires no user accounts, registration, or logins. We collect no personal identifiable information (PII).</p>
 
             <h3>A. Local Offline Progression</h3>
-            <p>All core gameplay progression data—including unlocked ship hulls, high scores, Talent Lab upgrades, and resonance core balances—is stored strictly offline on your device using standard local app storage.</p>
+            <p>All core gameplay progression data&mdash;including unlocked ship hulls, high scores, Talent Lab upgrades, and resonance core balances&mdash;is stored strictly offline on your device using standard local app storage.</p>
 
-            <h3>B. Advertising Telemetry</h3>
-            <p>The game integrates the <strong>Google Mobile Ads SDK (Google AdMob)</strong> to provide free-to-play gameplay and optional rewarded revival mechanics. AdMob may process device-specific information including Google Advertising ID (AAID), device model, coarse IP address, and ad performance telemetry under Google's standard privacy policies.</p>
+            <h3>B. Advertising &amp; Optional Purchases</h3>
+            <p>The game integrates the <strong>Google Mobile Ads SDK (Google AdMob)</strong> for optional rewarded mechanics and <strong>Google Play Billing</strong> for optional in-app upgrades. AdMob may process device-specific information including Google Advertising ID (AAID), device model, coarse IP address, and ad performance telemetry under Google's standard privacy policies.</p>
+        </div>
+
+        <!-- READER 4 WEAR SECTION -->
+        <div class="app-card" id="read4wear">
+            <div class="app-card-header">
+                <div class="app-title">Reader 4 Wear</div>
+                <div class="app-badge">com.solidtakegames.read4wear</div>
+            </div>
+
+            <h2>1. Standalone Wear OS Reader &amp; Local Library</h2>
+            <p><strong>Reader 4 Wear</strong> is a standalone Wear OS e-reader. We do not require accounts, collect analytics, or run advertising SDKs.</p>
+            <ul>
+                <li><strong>Local Library Storage:</strong> Imported books (<code>.epub</code>, <code>.pdf</code>, <code>.html</code>, <code>.rtf</code>, <code>.fb2</code>, <code>.txt</code>), reading positions, font settings, and bookmarks are stored locally on your watch.</li>
+                <li><strong>User-Initiated Transfers &amp; Public Archives:</strong> Network or Bluetooth permissions are used strictly when you explicitly choose to download public-domain works (such as Project Gutenberg) or transfer files from your paired device. We never upload your library or reading history to Solid Take Games servers.</li>
+                <li><strong>Text-to-Speech (TTS):</strong> Uses your watch's on-device Android TTS engine for audiobook playback.</li>
+            </ul>
+        </div>
+
+        <!-- DPI CHANGER FOR WEAROS SECTION -->
+        <div class="app-card" id="dpichanger">
+            <div class="app-card-header">
+                <div class="app-title">Dpi Changer for WearOS</div>
+                <div class="app-badge">com.solidtakegames.dpichangerwear</div>
+            </div>
+
+            <h2>1. Zero Data Collection &amp; Offline Utility</h2>
+            <p><strong>Dpi Changer for WearOS</strong> is a standalone Wear OS system density utility. It contains no ads, no analytics SDKs, and no user tracking. We do not collect or transmit personal data to any external servers.</p>
+
+            <h2>2. Prominent AccessibilityService Disclosure</h2>
+            <p>To support optional <strong>per-app DPI switching</strong>, Dpi Changer for WearOS uses Android's <code>AccessibilityService</code> (<code>DpiSwitcherService</code>):</p>
+            <ul>
+                <li><strong>Strict Single Purpose:</strong> The service listens solely for foreground window change events (<code>TYPE_WINDOW_STATE_CHANGED</code> / <code>TYPE_WINDOWS_CHANGED</code>) to read the active app's package name and apply the DPI density you configured for that app.</li>
+                <li><strong>Zero Content Inspection:</strong> It does <strong>not</strong> read, record, log, or transmit screen text, user input, keystrokes, passwords, notifications, or personal data.</li>
+                <li><strong>User Controlled:</strong> Per-app switching is optional and only runs when you explicitly enable the Accessibility Service in Wear OS Settings.</li>
+            </ul>
+
+            <h2>3. Local Privileged Engines (Shizuku, Local ADB, Secure Settings)</h2>
+            <p>Any wireless ADB connection, RSA keypair, Shizuku binder call, or <code>WRITE_SECURE_SETTINGS</code> command runs strictly on your watch's local loopback interface (<code>127.0.0.1</code>) to execute display density changes and 10-second safety auto-reverts. Installed package lists (<code>QUERY_ALL_PACKAGES</code>) are displayed locally so you can pick per-app DPI overrides and are never sent off-device.</p>
+        </div>
+
+        <!-- TACTICAL FIELD MILITARY WATCH SECTION -->
+        <div class="app-card" id="militarywatchface">
+            <div class="app-card-header">
+                <div class="app-title">Tactical Field Military Watch</div>
+                <div class="app-badge">com.solidtakegames.militarywatchface</div>
+            </div>
+
+            <h2>1. 100% Offline Watch Face Format (WFF)</h2>
+            <p><strong>Tactical Field Military Watch</strong> is a pure declarative XML watch face built with Google's <strong>Watch Face Format (WFF)</strong> (<code>android:hasCode="false"</code>).</p>
+            <ul>
+                <li><strong>Zero Executable Code &amp; Zero Network Access:</strong> The watch face contains no custom executable code, no internet permission, no ads, and no analytics or crash telemetry SDKs.</li>
+                <li><strong>On-Watch Complications Only:</strong> Complication slots (such as date or watch battery) are rendered directly by the Wear OS system from providers you authorize on your watch. Solid Take Games never accesses, collects, or transmits complication or sensor data.</li>
+                <li><strong>Local Preferences:</strong> Selected tactical lume themes and hand/clock toggles are managed natively by Wear OS on your device.</li>
+            </ul>
+        </div>
+
+        <!-- ANIMATED CHRISTMAS CUTE SECTION -->
+        <div class="app-card" id="christmasanimated">
+            <div class="app-card-header">
+                <div class="app-title">Animated Christmas Cute</div>
+                <div class="app-badge">com.solidtake.christmasanimated</div>
+            </div>
+
+            <h2>1. 100% Offline Holiday Watch Face</h2>
+            <p><strong>Animated Christmas Cute</strong> is a Wear OS watch face built with Watch Face Format. It operates completely offline on your watch with zero ads, zero analytics, and zero collection or transmission of personal or health data. On-watch complications (such as battery, steps, or heart rate) are supplied locally by your Wear OS system providers according to your watch permissions.</p>
         </div>
 
         <!-- GENERAL TERMS -->
@@ -293,7 +398,7 @@
             </div>
 
             <h2>Third-Party Services</h2>
-            <p>Where applicable (for ad-supported or in-app-purchase titles), our applications integrate trusted third-party services that operate under their respective privacy policies. Strictly offline upfront-paid apps such as Deck90 do not include these SDKs.</p>
+            <p>Where applicable (for ad-supported or in-app-purchase titles such as TextureSnap and Orbital Slice), our applications integrate trusted third-party services that operate under their respective privacy policies. Strictly offline apps and watch faces (including Deck90, Brine Tycoon, Dpi Changer for WearOS, Reader 4 Wear, Tactical Field Military Watch, and Animated Christmas Cute) do not include ad or tracking SDKs.</p>
             <ul>
                 <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Play Services Privacy Policy</a></li>
                 <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">Google AdMob Policy &amp; Privacy Overview</a></li>
@@ -312,6 +417,7 @@
             <p>
                 <strong>Developer:</strong> Solid Take Games<br>
                 <strong>Email:</strong> <a href="mailto:solidtakegames@gmail.com">solidtakegames@gmail.com</a><br>
+                <strong>Support (Watch Faces):</strong> <a href="mailto:support@solidtakegames.com">support@solidtakegames.com</a><br>
                 <strong>Official Web Portal:</strong> <a href="https://kl3tus.github.io">https://kl3tus.github.io</a>
             </p>
         </div>
@@ -320,5 +426,19 @@
             &copy; 2026 Solid Take Games. All rights reserved. &bull; <a href="https://kl3tus.github.io">Developer Portal</a> &bull; <a href="https://kl3tus.github.io/app-ads.txt">app-ads.txt</a>
         </div>
     </div>
+
+    <script>
+        (function () {
+            const buttons = document.querySelectorAll('.app-nav .nav-btn');
+            function syncActive() {
+                const hash = window.location.hash || '#deck90';
+                buttons.forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('href') === hash);
+                });
+            }
+            window.addEventListener('hashchange', syncActive);
+            syncActive();
+        })();
+    </script>
 </body>
 </html>
