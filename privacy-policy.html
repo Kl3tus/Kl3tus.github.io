@@ -221,6 +221,7 @@
         <div class="app-nav" aria-label="Application privacy sections">
             <a href="#deck90" class="nav-btn">Deck90</a>
             <a href="#manualvault" class="nav-btn">ManualVault</a>
+            <a href="#ironcanvas" class="nav-btn">Iron Canvas VR</a>
             <a href="#texturesnap" class="nav-btn">TextureSnap</a>
             <a href="#brinetycoon" class="nav-btn">Brine Tycoon</a>
             <a href="#orbitalslice" class="nav-btn">Orbital Slice</a>
@@ -285,6 +286,34 @@
             <h2>3. Local-Only App State, Field Notes &amp; External Browser Links</h2>
             <p>Reading state (last page, zoom level, pan offset, pinned schematic page, split-view divider ratio, bookmark indices, display toggles, and personal field scratchpad notes) is stored exclusively on your device in Android Jetpack DataStore inside private app storage. Uninstalling ManualVault removes this local app data.</p>
             <p>Tapping any resource in the curated <strong>Free Online Manual Sources</strong> directory opens the public URL directly in your device's external web browser via standard <code>Intent.ACTION_VIEW</code>; ManualVault itself remains completely offline and never inspects or tracks your browsing.</p>
+        </div>
+
+        <!-- IRON CANVAS VR SECTION -->
+        <div class="app-card" id="ironcanvas">
+            <div class="app-card-header">
+                <div class="app-title">Iron Canvas VR / Iron Canvas Boxing</div>
+                <div class="app-badge">com.solidtakegames.ironcanvasvr.quest &bull; com.solidtakegames.ironcanvasvr</div>
+            </div>
+
+            <h2>1. Overview &amp; Zero Ad / Tracking SDKs</h2>
+            <p><strong>Iron Canvas VR</strong> (Meta Quest 2 / 3 / 3S, Google Android XR, and Android 2D Cross-Play) is a physics-driven arcade and pro boxing game built by Solid Take Games. We do not embed third-party advertising networks, behavioral tracking SDKs, data brokers, or background voice/microphone recording.</p>
+
+            <h2>2. Data Processed (Meta Horizon Data Use Checkup &amp; Cross-Play)</h2>
+            <ul>
+                <li><strong>Local Profile, Progression &amp; Replays:</strong> Elo ratings, Championship Coins, unlocked glove skins, VR comfort/calibration settings, local Boss photos (<code>Beat the Boss</code> mode), and exported KO GIF89a replays are stored exclusively on your device inside app-private storage (<code>user://</code>) and are never uploaded to external servers.</li>
+                <li><strong>Transient Player-Hosted Multiplayer Rings:</strong> When you host or join an online or LAN Private Ring, your chosen display fighter tag, real-time 6DoF glove/head combat pose vectors, match round scores, and optional rank-gated custom fighter face texture (<code>128&times;128</code> JPEG, &lt; 28 KB, strictly after accepting the in-app Community Safety &amp; Likeness Agreement) are transmitted transiently between ring peers over WebSockets solely for the duration of the active match and are never persisted on our relay server after the room closes.</li>
+                <li><strong>Platform Leaderboards &amp; Comfort APIs:</strong> On Meta Quest and Android XR, OpenXR device tracking poses and hand-tracking joints are processed strictly in volatile memory on-device to drive your boxing gloves in real time and are never recorded or stored. If platform leaderboards are enabled, only your platform-assigned User ID/Display Tag and numeric leaderboard scores (<em>Ranked Elo</em>, <em>Heavy Bag Power</em>, <em>Speed Bag Streak</em>, <em>Win Streak</em>) are submitted to the platform leaderboard service.</li>
+            </ul>
+
+            <h2>3. Community Safety &amp; User-Generated Face Moderation</h2>
+            <p>Online custom fighter faces are unlocked only for verified high-ranked players and protected by a <strong>Family-Safe Filter</strong> (hides all stranger custom faces) and a 1-tap <strong>Flag / Hide Face</strong> control (accessible on the 3D VR Menu Board, combat HUD, and spectator bar) that immediately clears the texture and permanently blocks that peer ID locally.</p>
+
+            <h2>4. How to Delete Your Data (User Data Deletion Policy)</h2>
+            <p>You have complete control over your data at all times:</p>
+            <ul>
+                <li><strong>Immediate On-Device Deletion:</strong> Clear app storage or uninstall <strong>Iron Canvas VR</strong> from your Meta Quest headset or Android device to permanently erase all local save profiles, custom face textures, moderation blocklists, and KO GIF replays.</li>
+                <li><strong>Platform Leaderboard / Privacy Deletion Requests:</strong> To request deletion of any platform-associated leaderboard entry or submit a privacy inquiry, email <a href="mailto:solidtakegames@gmail.com">solidtakegames@gmail.com</a> with subject line <code>Iron Canvas VR Data Deletion</code> and your display tag / platform username. All verified deletion requests are completed within 7 business days (and always within 30 days).</li>
+            </ul>
         </div>
 
         <!-- TEXTURESNAP SECTION -->
