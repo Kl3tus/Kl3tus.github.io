@@ -220,6 +220,7 @@
 
         <div class="app-nav" aria-label="Application privacy sections">
             <a href="#deck90" class="nav-btn">Deck90</a>
+            <a href="#manualvault" class="nav-btn">ManualVault</a>
             <a href="#texturesnap" class="nav-btn">TextureSnap</a>
             <a href="#brinetycoon" class="nav-btn">Brine Tycoon</a>
             <a href="#orbitalslice" class="nav-btn">Orbital Slice</a>
@@ -258,6 +259,32 @@
 
             <h2>4. Children's Privacy</h2>
             <p>Because Deck90 operates entirely offline and collects zero data of any kind, it does not knowingly or unknowingly collect personal information from children under 13 or any other user.</p>
+        </div>
+
+        <!-- MANUALVAULT SECTION -->
+        <div class="app-card" id="manualvault">
+            <div class="app-card-header">
+                <div class="app-title">ManualVault</div>
+                <div class="app-badge">com.solidtakegames.manualvault</div>
+            </div>
+
+            <h2>1. Zero Data Collection Guarantee</h2>
+            <p><strong>ManualVault</strong> is engineered from the ground up as a <strong>100% offline</strong> technical PDF repair manual, wiring schematic, and field guide reader. We do not collect, store, transmit, sell, or share any personal information, usage analytics, crash telemetry, device identifiers, advertising IDs, or location data.</p>
+            <ul>
+                <li><strong>No Internet Permission:</strong> ManualVault explicitly strips <code>android.permission.INTERNET</code> and <code>android.permission.ACCESS_NETWORK_STATE</code> from the merged application manifest. The app cannot send or receive data over any network.</li>
+                <li><strong>No Accounts, Ads, or Tracking SDKs:</strong> ManualVault requires no registration, login, or cloud sync, and contains zero advertising networks, analytics libraries, billing SDKs, or behavioral trackers.</li>
+            </ul>
+
+            <h2>2. Local File Access (Storage Access Framework)</h2>
+            <p>ManualVault accesses your PDF manuals exclusively through Android's built-in <strong>Storage Access Framework (SAF)</strong> (<code>ACTION_OPEN_DOCUMENT_TREE</code> and <code>ACTION_OPEN_DOCUMENT</code>):</p>
+            <ul>
+                <li>The app reads only the specific local folders or PDF files you explicitly choose and never requests broad storage permissions (<code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code>, or <code>MANAGE_EXTERNAL_STORAGE</code>).</li>
+                <li>Your PDF files remain in their original location on your device and are never uploaded or transmitted anywhere. You may revoke folder or file access at any time in Local Vault or Android System Settings.</li>
+            </ul>
+
+            <h2>3. Local-Only App State, Field Notes &amp; External Browser Links</h2>
+            <p>Reading state (last page, zoom level, pan offset, pinned schematic page, split-view divider ratio, bookmark indices, display toggles, and personal field scratchpad notes) is stored exclusively on your device in Android Jetpack DataStore inside private app storage. Uninstalling ManualVault removes this local app data.</p>
+            <p>Tapping any resource in the curated <strong>Free Online Manual Sources</strong> directory opens the public URL directly in your device's external web browser via standard <code>Intent.ACTION_VIEW</code>; ManualVault itself remains completely offline and never inspects or tracks your browsing.</p>
         </div>
 
         <!-- TEXTURESNAP SECTION -->
@@ -398,7 +425,7 @@
             </div>
 
             <h2>Third-Party Services</h2>
-            <p>Where applicable (for ad-supported or in-app-purchase titles such as TextureSnap and Orbital Slice), our applications integrate trusted third-party services that operate under their respective privacy policies. Strictly offline apps and watch faces (including Deck90, Brine Tycoon, Dpi Changer for WearOS, Reader 4 Wear, Tactical Field Military Watch, and Animated Christmas Cute) do not include ad or tracking SDKs.</p>
+            <p>Where applicable (for ad-supported or in-app-purchase titles such as TextureSnap and Orbital Slice), our applications integrate trusted third-party services that operate under their respective privacy policies. Strictly offline apps and watch faces (including Deck90, ManualVault, Brine Tycoon, Dpi Changer for WearOS, Reader 4 Wear, Tactical Field Military Watch, and Animated Christmas Cute) do not include ad or tracking SDKs.</p>
             <ul>
                 <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Play Services Privacy Policy</a></li>
                 <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">Google AdMob Policy &amp; Privacy Overview</a></li>
