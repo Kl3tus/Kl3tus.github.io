@@ -210,7 +210,7 @@
         <h1>Privacy Policy</h1>
         <div class="meta-line">
             <span><strong>Developer:</strong> Solid Take Games</span>
-            <span><strong>Last Updated:</strong> December 17, 2026</span>
+            <span><strong>Last Updated:</strong> December 18, 2026</span>
             <span><strong>Contact:</strong> solidtakegames@gmail.com</span>
         </div>
 
@@ -219,6 +219,7 @@
         </div>
 
         <div class="app-nav" aria-label="Application privacy sections">
+            <a href="#bidsnap" class="nav-btn">BidSnap</a>
             <a href="#padmapper" class="nav-btn">PadMapper</a>
             <a href="#deck90" class="nav-btn">Deck90</a>
             <a href="#manualvault" class="nav-btn">ManualVault</a>
@@ -231,6 +232,35 @@
             <a href="#militarywatchface" class="nav-btn">Tactical Field Military Watch</a>
             <a href="#christmasanimated" class="nav-btn">Animated Christmas Cute</a>
             <a href="#general" class="nav-btn">General Terms</a>
+        </div>
+
+        <!-- BIDSNAP SECTION -->
+        <div class="app-card" id="bidsnap">
+            <div class="app-card-header">
+                <div class="app-title">BidSnap: Field Estimator &amp; Instant Deposit Quotes</div>
+                <div class="app-badge">com.solidtakegames.bidsnap</div>
+            </div>
+
+            <h2>1. Offline-First Architecture &amp; Data Minimization</h2>
+            <p><strong>BidSnap</strong> is an offline-first field-estimating tool built for independent contractors (handymen, pressure washers, painters, and landscapers). Your trade pricebook rates, draft job walkthrough notes, compressed jobsite photos, voice recordings, and itemized Good / Better / Best estimates are stored locally on your device in an encrypted/private Room SQLite database first so you can work without cellular service.</p>
+            <ul>
+                <li><strong>No Ad Networks or Behavioral Trackers:</strong> BidSnap embeds zero third-party advertising SDKs, zero cross-app tracking identifiers, and never sells contractor or homeowner information.</li>
+                <li><strong>No Hardcoded Third-Party Keys on Device:</strong> All optional cloud AI scope parsing and payment sessions run exclusively through our HTTPS companion endpoint without exposing provider secrets on-device.</li>
+            </ul>
+
+            <h2>2. Device Permissions &amp; Optional Cloud Processing</h2>
+            <ul>
+                <li><strong>Camera (<code>android.permission.CAMERA</code> &mdash; Optional, Runtime Only):</strong> Used only when you tap Capture Jobsite Photo during a walkthrough. Photos are downscaled on-device to <code>&le; 1280px</code> WebP inside private app storage and are transmitted only when you request AI scope generation or publish a quote.</li>
+                <li><strong>Microphone (<code>android.permission.RECORD_AUDIO</code> &mdash; Optional, Runtime Only):</strong> Used only while actively recording a walkthrough voice memo or live dictation note. Audio files remain in private app storage unless explicitly synced or deleted by you.</li>
+                <li><strong>AI Scope Parsing &amp; Shared Homeowner Quote Links (<code>quotes.solidtakegames.com</code>):</strong> When connectivity is available and you sync or share a quote link (<code>/q/[quoteToken]</code>), walkthrough notes, trade rates, and attached jobsite photos are processed to generate itemized Good / Better / Best scope options and render the homeowner approval &amp; touch e-signature page.</li>
+            </ul>
+
+            <h2>3. Payments, Subscriptions &amp; Data Deletion</h2>
+            <ul>
+                <li><strong>Contractor Subscriptions (Google Play Billing):</strong> Optional Pro Solo and Crew subscriptions are processed directly by Google Play Billing (<code>com.android.vending.BILLING</code>). Solid Take Games never receives or stores your credit card details.</li>
+                <li><strong>Homeowner Deposit Checkout (Stripe Connect):</strong> When a homeowner approves an estimate and pays a deposit online, payment card details are handled directly by Stripe Checkout under PCI-DSS Level 1 compliance.</li>
+                <li><strong>Retention &amp; Deletion:</strong> Local drafts, photos, and audio recordings can be deleted at any time inside the app or by uninstalling BidSnap. To request deletion of a published shared quote token, email <a href="mailto:solidtakegames@gmail.com">solidtakegames@gmail.com</a>.</li>
+            </ul>
         </div>
 
         <!-- PADMAPPER SECTION -->
