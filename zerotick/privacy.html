@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Tick — Privacy &amp; User Data Deletion Policy | Solid Take Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0b0f19; --card: #131b2e; --border: #232f48; --accent: #ff9d1c; --cyan: #00d2ff; --text: #f1f5f9; --muted: #94a3b8; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; padding: 32px 16px; }
+        .container { max-width: 860px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 40px; }
+        .badge { display: inline-block; background: rgba(255,157,28,0.14); color: var(--accent); border: 1px solid rgba(255,157,28,0.35); border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 14px; }
+        h1 { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+        .meta { color: var(--muted); font-size: 14px; padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+        h2 { font-size: 18px; font-weight: 700; margin: 24px 0 10px; color: #fff; }
+        p, li { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
+        ul { padding-left: 22px; margin-bottom: 14px; }
+        code { background: #1e293b; color: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+        a { color: var(--cyan); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="badge">Meta Quest Official Privacy &amp; Data Deletion Policy</div>
+        <h1>Zero Tick</h1>
+        <div class="meta">
+            <strong>Package:</strong> <code>com.solidtakegames.zerotick</code> &bull;
+            <strong>Developer:</strong> Solid Take Games &bull;
+            <strong>Updated:</strong> December 19, 2026 &bull;
+            <strong>Contact:</strong> <a href="mailto:solidtakegames@gmail.com">solidtakegames@gmail.com</a>
+        </div>
+
+        <h2>1. Zero Ad Networks &amp; Zero Behavioral Tracking</h2>
+        <p><strong>Zero Tick</strong> is a standalone 90Hz Free-To-Play tactical &amp; community VR shooter for Meta Quest 2, Quest Pro, Quest 3, and Quest 3S. We embed zero advertising SDKs, zero third-party analytics trackers, and never record or upload microphone audio, camera passthrough frames, or biometric data.</p>
+
+        <h2>2. Categories of Data Processed (Meta Horizon Data Use Checkup)</h2>
+        <ul>
+            <li><strong>OpenXR Tracking Poses (On-Device Only):</strong> Headset and Touch controller positions/rotations are processed strictly in volatile RAM on your Quest to drive two-handed VR firearms, VAIL-style full-body IK, ladders, ziplines, and gunstock calibration.</li>
+            <li><strong>Local Profile, Settings &amp; UGC Forge Maps:</strong> Ranked ELO, Prestige/XP, unlocked weapon/knife skins, tactical badges, VR comfort/accessibility settings, gunstock calibration offsets, and custom <code>.glb</code> maps built in VR Forge are saved locally on your device (<code>user://</code>).</li>
+            <li><strong>Transient Multiplayer &amp; P2P Custom Map Streaming:</strong> During online matches (P2P Room Codes, LAN Discovery, or Dedicated Servers), 44-byte avatar pose snapshots, match state events, and SHA-256-verified UGC <code>.glb</code> map chunks are exchanged directly between match peers for real-time gameplay and are discarded immediately when the match ends.</li>
+            <li><strong>Meta Horizon Billing &amp; Entitlements:</strong> Optional cosmetic Case Keys, Skin Packs, and Prime Status upgrades are processed directly by Meta Horizon Billing using your platform-scoped User ID for purchase entitlement verification. Solid Take Games never receives your payment details.</li>
+            <li><strong>Optional Local bHaptics Loopback:</strong> If enabled in Settings, haptic feedback connects strictly over local loopback (<code>ws://127.0.0.1:15881</code>) on your device.</li>
+        </ul>
+
+        <h2>3. User Data Deletion Instructions</h2>
+        <ul>
+            <li><strong>On-Device Deletion:</strong> Clear app storage or uninstall <strong>Zero Tick</strong> in Meta Horizon OS Settings to immediately and permanently erase all local save files, skins, settings, gunstock profiles, and local UGC maps.</li>
+            <li><strong>Account / Platform Inquiry Deletion:</strong> Email <a href="mailto:solidtakegames@gmail.com">solidtakegames@gmail.com</a> with subject <code>Zero Tick Data Deletion</code> and your Meta Horizon username to request deletion of any platform-linked support or leaderboard record (processed within 7 business days, maximum 30 days).</li>
+        </ul>
+
+        <div class="footer">
+            &copy; 2026 Solid Take Games &bull; <a href="https://kl3tus.github.io">Developer Portal</a> &bull; <a href="https://kl3tus.github.io/privacy-policy.html#zerotick">Master Privacy Policy</a>
+        </div>
+    </div>
+</body>
+</html>
