@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heavy Sleeper Alarm: Wear OS — Privacy Policy | Solid Take Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0d12;
+            --surface-color: #141720;
+            --card-inner: #0e1118;
+            --border-color: #262b38;
+            --accent-orange: #f25c2a;
+            --accent-emerald: #34d399;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 36px 16px;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 44px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.55);
+        }
+        @media (max-width: 640px) {
+            .container { padding: 24px 18px; }
+        }
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(242, 92, 42, 0.14);
+            color: var(--accent-orange);
+            border: 1px solid rgba(242, 92, 42, 0.42);
+            border-radius: 9999px;
+            padding: 6px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+        h1 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        .meta-line {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 22px;
+        }
+        .highlight-box {
+            background: rgba(52, 211, 153, 0.08);
+            border-left: 4px solid var(--accent-emerald);
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 22px 0;
+            color: #e5e7eb;
+            font-size: 14px;
+        }
+        .section-card {
+            background: var(--card-inner);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 26px;
+            margin-bottom: 24px;
+        }
+        h2 {
+            font-size: 19px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+        p, li {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+        ul {
+            padding-left: 22px;
+            margin-bottom: 8px;
+        }
+        li { margin-bottom: 8px; }
+        code {
+            background: #1c212d;
+            color: #fb923c;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+        }
+        a {
+            color: var(--accent-orange);
+            text-decoration: none;
+        }
+        a:hover { text-decoration: underline; }
+        .footer {
+            margin-top: 36px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-badge">Google Play Official Privacy Policy</div>
+        <h1>Heavy Sleeper Alarm: Wear OS</h1>
+        <div class="meta-line">
+            <span><strong>Package:</strong> <code>com.solidtakegames.heavysleeperalarm</code></span>
+            <span><strong>Developer:</strong> Solid Take Games</span>
+            <span><strong>Effective Date:</strong> December 27, 2026</span>
+            <span><strong>Contact:</strong> <a href="mailto:solidtakegames@gmail.com">solidtakegames@gmail.com</a></span>
+        </div>
+
+        <div class="highlight-box">
+            <strong>100% Offline Architecture — Zero <code>INTERNET</code> Permission:</strong> <strong>Heavy Sleeper Alarm: Wear OS</strong> does <strong>not</strong> request <code>android.permission.INTERNET</code> in its Android manifest. It is technically incapable of opening network connections or transmitting any data off your smartwatch. Zero personal data is collected, logged, or shared.
+        </div>
+
+        <div class="section-card">
+            <h2>1. Zero Data Collection, Ads, or Analytics</h2>
+            <p>Solid Take Games embeds zero advertising SDKs, zero analytics or crash-tracking libraries, and requires no user account. All alarm times, day schedules, wake challenge settings, and custom 3&times;3 unlock patterns remain strictly on your physical Wear OS device.</p>
+        </div>
+
+        <div class="section-card">
+            <h2>2. On-Device Hardware &amp; Alarm Permissions</h2>
+            <ul>
+                <li><strong>Exact Alarm Clock &amp; Full-Screen Lockdown (<code>USE_EXACT_ALARM</code>, <code>USE_FULL_SCREEN_INTENT</code>, <code>FOREGROUND_SERVICE_SYSTEM_EXEMPTED</code>):</strong> Used strictly on-device via <code>AlarmManager.setAlarmClock()</code> so your scheduled morning alarms, power naps, and +5-minute Anti-Relapse checks ring reliably at the exact scheduled minute, even during deep Doze mode.</li>
+                <li><strong>Vibration &amp; Audio Volume Guard (<code>VIBRATE</code>, <code>MODIFY_AUDIO_SETTINGS</code>, <code>WAKE_LOCK</code>):</strong> Drives watch alarm haptics and synthesizes the 3.2 kHz alarm chirp locally on the <code>STREAM_ALARM</code> audio channel while restoring your previous alarm volume after you solve your wake challenge.</li>
+                <li><strong>Reboot Rescheduling (<code>RECEIVE_BOOT_COMPLETED</code>):</strong> Re-arms your active alarms automatically after a smartwatch restart or overnight OS update.</li>
+                <li><strong>On-Watch Motion Sensor (<code>TYPE_ACCELEROMETER</code>):</strong> Sampled strictly in volatile memory during an active alarm only if you choose the <em>30&times; Wrist Shakes</em> wake challenge; motion data is never recorded or stored.</li>
+            </ul>
+        </div>
+
+        <div class="section-card">
+            <h2>3. Local Data Storage &amp; Deletion</h2>
+            <p>Your configured alarms and custom 3&times;3 unlock pattern are stored solely in private local storage (<code>SharedPreferences</code>) on your smartwatch. Deleting an alarm in the app, clearing app storage, or uninstalling <strong>Heavy Sleeper Alarm: Wear OS</strong> permanently removes all local data.</p>
+        </div>
+
+        <div class="section-card">
+            <h2>4. Children's Privacy &amp; Developer Contact</h2>
+            <p>Because our application operates 100% offline and collects zero personal information from any user, it complies with COPPA and Google Play privacy policies. Any updates to this policy will be published at this URL.</p>
+            <p><strong>Developer Contact:</strong> Solid Take Games — <a href="mailto:solidtakegames@gmail.com">solidtakegames@gmail.com</a>.</p>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 Solid Take Games. All rights reserved. &bull;
+            <a href="https://kl3tus.github.io">Developer Portal</a> &bull;
+            <a href="https://kl3tus.github.io/privacy-policy.html">Master Privacy Documentation</a>
+        </div>
+    </div>
+</body>
+</html>
