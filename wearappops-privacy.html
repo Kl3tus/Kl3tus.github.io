@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permission &amp; AppOps: Wear OS — Privacy Policy | Solid Take Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0d12;
+            --surface-color: #141720;
+            --card-inner: #0e1118;
+            --border-color: #262b38;
+            --accent-indigo: #818cf8;
+            --accent-emerald: #34d399;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 36px 16px;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 44px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.55);
+        }
+        @media (max-width: 640px) { .container { padding: 24px 18px; } }
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(129, 140, 248, 0.14);
+            color: var(--accent-indigo);
+            border: 1px solid rgba(129, 140, 248, 0.42);
+            border-radius: 9999px;
+            padding: 6px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+        h1 { font-size: 30px; font-weight: 800; color: #ffffff; margin-bottom: 12px; letter-spacing: -0.5px; }
+        .meta-line {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 22px;
+        }
+        .highlight-box {
+            background: rgba(52, 211, 153, 0.08);
+            border-left: 4px solid var(--accent-emerald);
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 22px 0;
+            color: #e5e7eb;
+            font-size: 14px;
+        }
+        .section-card {
+            background: var(--card-inner);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 26px;
+            margin-bottom: 24px;
+        }
+        h2 { font-size: 19px; font-weight: 700; color: #ffffff; margin-bottom: 12px; }
+        p, li { color: var(--text-muted); font-size: 15px; margin-bottom: 12px; }
+        ul { padding-left: 22px; margin-bottom: 8px; }
+        li { margin-bottom: 8px; }
+        code {
+            background: #1c212d;
+            color: #a5b4fc;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+        }
+        a { color: var(--accent-indigo); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .footer {
+            margin-top: 36px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-badge">Google Play Official Privacy Policy</div>
+        <h1>Permission &amp; AppOps: Wear OS</h1>
+        <div class="meta-line">
+            <span><strong>Package:</strong> <code>com.solidtakegames.wearappops</code></span>
+            <span><strong>Developer:</strong> Solid Take Games</span>
+            <span><strong>Effective Date:</strong> December 27, 2026</span>
+            <span><strong>Contact:</strong> <a href="mailto:solidtakegames@gmail.com">solidtakegames@gmail.com</a></span>
+        </div>
+
+        <div class="highlight-box">
+            <strong>100% Offline Architecture — Zero <code>INTERNET</code> &amp; Zero <code>QUERY_ALL_PACKAGES</code>:</strong> <strong>Permission &amp; AppOps: Wear OS</strong> does <strong>not</strong> request <code>android.permission.INTERNET</code> in its manifest. It is technically incapable of opening network sockets or transmitting any installed-app or permission metadata off your smartwatch.
+        </div>
+
+        <div class="section-card">
+            <h2>1. Zero Data Collection, Ads, or Analytics</h2>
+            <p>Solid Take Games embeds zero advertising SDKs, zero analytics trackers, and requires no account. All inspected permissions, AppOps overrides, and rollback journal entries exist solely in local memory and private local storage on your physical Wear OS device.</p>
+        </div>
+
+        <div class="section-card">
+            <h2>2. On-Device Shizuku Binder Operations</h2>
+            <ul>
+                <li><strong>Local Shizuku Binder IPC:</strong> Communicates exclusively on-device with your authorized local Shizuku service to execute explicit user-selected <code>pm grant</code> / <code>pm revoke</code> and <code>cmd appops set</code> operations (such as granting <code>WRITE_SECURE_SETTINGS</code> to automation tools or muting background wake-locks and rogue app vibrations).</li>
+                <li><strong>Launchable App Discovery (<code>MAIN/LAUNCHER</code> <code>&lt;queries&gt;</code>):</strong> Used strictly on-device to display your installed watch applications without requesting broad system-wide package visibility permissions.</li>
+            </ul>
+        </div>
+
+        <div class="section-card">
+            <h2>3. Local Rollback Journal &amp; Contact</h2>
+            <p>Every permission or AppOps adjustment made through the app is logged locally in private <code>SharedPreferences</code> so you can revert changes in 1 tap at any time. Clearing app data or uninstalling removes all local records.</p>
+            <p><strong>Developer Contact:</strong> Solid Take Games — <a href="mailto:solidtakegames@gmail.com">solidtakegames@gmail.com</a>.</p>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 Solid Take Games. All rights reserved. &bull;
+            <a href="https://kl3tus.github.io">Developer Portal</a>
+        </div>
+    </div>
+</body>
+</html>
