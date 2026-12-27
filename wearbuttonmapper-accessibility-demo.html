@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button &amp; Crown Mapper: Wear OS — AccessibilityService Prominent Disclosure &amp; Core Feature Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --surface-color: #131b2e;
+            --card-inner: #0d1424;
+            --border-color: #232f48;
+            --accent-orange: #f26531;
+            --accent-cyan: #38bdf8;
+            --accent-emerald: #34d399;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 32px 16px;
+        }
+        .container {
+            max-width: 1020px;
+            margin: 0 auto;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 38px 40px;
+            box-shadow: 0 20px 44px rgba(0,0,0,0.55);
+        }
+        @media (max-width: 680px) {
+            .container { padding: 22px 16px; }
+        }
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(242, 101, 49, 0.14);
+            color: var(--accent-orange);
+            border: 1px solid rgba(242, 101, 49, 0.42);
+            border-radius: 9999px;
+            padding: 6px 15px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 10px;
+            letter-spacing: -0.4px;
+        }
+        .meta-line {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+        }
+        .video-wrapper {
+            background: #05070c;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+        }
+        video {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            background: #000;
+        }
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: opacity 0.15s ease;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-primary {
+            background: var(--accent-orange);
+            color: #0b0f19;
+        }
+        .btn-secondary {
+            background: var(--card-inner);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .step-card {
+            background: var(--card-inner);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .time-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-emerald);
+            background: rgba(52, 211, 153, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.32);
+            border-radius: 8px;
+            padding: 4px 10px;
+            white-space: nowrap;
+        }
+        .step-body h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+        .step-body p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        code {
+            background: #1e293b;
+            color: var(--accent-cyan);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+        }
+        h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        .footer a { color: var(--accent-cyan); text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-badge">Google Play AccessibilityService Review Walkthrough</div>
+        <h1>Button &amp; Crown Mapper: Wear OS — Prominent Disclosure &amp; Core Feature Video</h1>
+        <div class="meta-line">
+            <span><strong>Package:</strong> <code>com.solidtakegames.wearbuttonmapper</code></span>
+            <span><strong>Version:</strong> <code>1.0.1</code> (Wear OS)</span>
+            <span><strong>Permissions:</strong> <code>flagRequestFilterKeyEvents</code> &bull; <code>canRetrieveWindowContent="false"</code> &bull; Zero <code>INTERNET</code></span>
+        </div>
+
+        <div class="video-wrapper">
+            <video controls autoplay muted playsinline preload="auto">
+                <source src="wearbuttonmapper-accessibility-demo.mp4" type="video/mp4">
+                Your browser does not support HTML5 MP4 video playback.
+            </video>
+        </div>
+
+        <div class="actions-bar">
+            <a class="btn btn-primary" href="wearbuttonmapper-accessibility-demo.mp4" download>Download Direct MP4 Video</a>
+            <a class="btn btn-secondary" href="wearbuttonmapper-privacy.html">View Official Privacy &amp; Accessibility Policy</a>
+        </div>
+
+        <h2>Walkthrough Verification Timeline</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <span class="time-pill">00:00 – 00:03</span>
+                <div class="step-body">
+                    <h3>Step 1 — App Home Screen (Mapper Inactive)</h3>
+                    <p>Opens <strong>Button &amp; Crown Mapper</strong> on Wear OS showing <code>Tap to Enable</code> status pill. User taps to enable hardware button remapping.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <span class="time-pill">00:03 – 00:09</span>
+                <div class="step-body">
+                    <h3>Step 2A — Full-Screen Prominent Disclosure &amp; Non-Consent (<code>Decline / Not Now</code>) Flow</h3>
+                    <p>Displays full disclosure explaining <code>AccessibilityService</code> (<code>flagRequestFilterKeyEvents</code>, <code>canRetrieveWindowContent="false"</code>, 100% offline). Scrolls down to show both explicit options; user taps <strong>Decline / Not Now</strong> and safely returns to the app with the service still inactive.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <span class="time-pill">00:09 – 00:13</span>
+                <div class="step-body">
+                    <h3>Step 2B — Re-Triggering Disclosure &amp; Explicit User Consent (<code>Accept &amp; Open Settings</code>)</h3>
+                    <p>User taps <code>Tap to Enable</code> again to re-open the Prominent Disclosure, scrolls down, and explicitly taps <strong>Accept &amp; Open Settings</strong>.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <span class="time-pill">00:13 – 00:18</span>
+                <div class="step-body">
+                    <h3>Step 3 — Wear OS System Accessibility Settings Toggle &amp; Confirmation</h3>
+                    <p>In Wear OS <code>Settings &rarr; Accessibility &rarr; Installed services</code>, user toggles <strong>Button &amp; Crown Key Mapper</strong> ON and confirms <strong>Allow</strong> on the Android system dialog.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <span class="time-pill">00:18 – 00:22</span>
+                <div class="step-body">
+                    <h3>Step 4 — Mapper Active &amp; Physical Button Configuration</h3>
+                    <p>Returns to <code>MapperHomeScreen</code> showing <code>&bull; Mapper Active</code> emerald badge and <strong>Action / Stem 1</strong> configured for <code>2&times; OLED Torch</code> and <code>Hold Bezel Volume Dial</code>.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <span class="time-pill">00:22 – 00:28</span>
+                <div class="step-body">
+                    <h3>Step 5 — Triggering Core Feature via Physical Watch Button</h3>
+                    <p>Pressing the physical orange side button (<code>2&times; Double-Press STEM_1</code> and <code>Hold STEM_1</code>) immediately launches the <strong>Tactical OLED Wrist Torch</strong> and <strong>30-Tick Rotary Bezel Volume Dial</strong>.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 Solid Take Games &bull; <a href="https://kl3tus.github.io/wearbuttonmapper-privacy.html">Privacy Policy</a> &bull; <a href="https://kl3tus.github.io">Developer Portal</a>
+        </div>
+    </div>
+</body>
+</html>
