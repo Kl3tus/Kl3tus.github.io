@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solid Take Games | Official Developer Portal</title>
-    <meta name="description" content="Solid Take Games — Offline-first Android apps, Wear OS utilities, Watch Face Format dials, and indie games including BidSnap, PadMapper, ManualVault, Deck90, TextureSnap, Brine Tycoon, Orbital Slice, Reader 4 Wear, and Dpi Changer for WearOS.">
+    <meta name="description" content="Solid Take Games — Offline-first Android utilities, Meta Quest & Android XR VR games, Android TV couch party & roguelike games, Foldable tools, and standalone Wear OS utilities & Watch Face Format dials.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-dark: #0a0c10;
@@ -17,25 +17,31 @@
             --accent-cyan: #00e5ff;
             --accent-green: #00ff88;
             --accent-amber: #ffaa00;
+            --accent-purple: #c084fc;
             --accent-blue: #0070f3;
             --text-main: #f0f3f6;
             --text-muted: #94a3b8;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: radial-gradient(circle at 50% -10%, rgba(0, 112, 243, 0.16), transparent 55%), var(--bg-dark);
+            background: radial-gradient(circle at 50% -8%, rgba(0, 112, 243, 0.18), transparent 52%), var(--bg-dark);
             color: var(--text-main);
             line-height: 1.6;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
-        .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; width: 100%; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; width: 100%; }
         header {
-            padding: 24px 0;
+            padding: 22px 0;
             border-bottom: 1px solid rgba(255,255,255,0.06);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(10, 12, 16, 0.84);
         }
         .header-content {
             display: flex;
@@ -62,7 +68,7 @@
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 10px 22px;
+            gap: 10px 20px;
         }
         .nav-links a {
             color: var(--text-muted);
@@ -75,7 +81,7 @@
         .nav-links a:hover { color: var(--accent-cyan); }
 
         .hero {
-            padding: 68px 0 48px;
+            padding: 64px 0 44px;
             text-align: center;
         }
         .pill {
@@ -89,7 +95,7 @@
             color: var(--accent-cyan);
             font-size: 13px;
             font-weight: 600;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
         .hero h1 {
             font-size: clamp(32px, 5vw, 50px);
@@ -102,15 +108,15 @@
             -webkit-text-fill-color: transparent;
         }
         .hero p {
-            max-width: 680px;
-            margin: 0 auto 32px;
+            max-width: 740px;
+            margin: 0 auto 30px;
             color: var(--text-muted);
             font-size: 17px;
         }
         .btn-group {
             display: flex;
             justify-content: center;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
         }
         .btn {
@@ -118,7 +124,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 12px 24px;
+            padding: 11px 22px;
             border-radius: 10px;
             font-weight: 600;
             text-decoration: none;
@@ -130,7 +136,7 @@
             background: linear-gradient(135deg, #00e5ff 0%, #0070f3 100%);
             color: #03101a;
             font-weight: 700;
-            box-shadow: 0 4px 20px rgba(0, 229, 255, 0.3);
+            box-shadow: 0 4px 20px rgba(0, 229, 255, 0.28);
         }
         .btn-secondary {
             background: var(--bg-card);
@@ -145,7 +151,8 @@
             align-items: flex-end;
             flex-wrap: wrap;
             gap: 12px;
-            margin: 36px 0 22px;
+            margin: 40px 0 22px;
+            scroll-margin-top: 90px;
         }
         .section-head h2 {
             font-size: 26px;
@@ -156,12 +163,21 @@
             color: var(--text-muted);
             font-size: 14px;
         }
+        .count-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--accent-cyan);
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.22);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
 
         .apps-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 22px;
-            margin-bottom: 44px;
+            margin-bottom: 48px;
         }
         @media (max-width: 760px) {
             .apps-grid { grid-template-columns: 1fr; }
@@ -173,7 +189,7 @@
             padding: 24px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 15px;
             transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
         }
         .app-card:hover {
@@ -187,22 +203,22 @@
             gap: 16px;
         }
         .app-icon {
-            width: 64px;
-            height: 64px;
+            width: 66px;
+            height: 66px;
             border-radius: 16px;
             object-fit: cover;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.12);
             background: #0b0f19;
             flex-shrink: 0;
         }
         .app-icon-svg {
-            width: 64px;
-            height: 64px;
+            width: 66px;
+            height: 66px;
             border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.12);
             flex-shrink: 0;
         }
         .app-meta { min-width: 0; }
@@ -223,6 +239,11 @@
             color: var(--accent-green);
             border-color: rgba(0, 255, 136, 0.28);
         }
+        .app-tag.tv {
+            background: rgba(192, 132, 252, 0.14);
+            color: var(--accent-purple);
+            border-color: rgba(192, 132, 252, 0.32);
+        }
         .app-tag.wear {
             background: rgba(255, 170, 0, 0.12);
             color: var(--accent-amber);
@@ -237,7 +258,7 @@
         .app-card p {
             color: var(--text-muted);
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.58;
         }
         .spec-list {
             display: flex;
@@ -260,7 +281,7 @@
             gap: 10px;
         }
         .btn-sm {
-            padding: 9px 16px;
+            padding: 8px 15px;
             font-size: 13px;
             border-radius: 8px;
         }
@@ -312,11 +333,12 @@
                 </div>
                 <div>
                     <div class="logo-title">Solid Take Games</div>
-                    <div class="logo-sub">Android &bull; Wear OS &bull; Offline-First</div>
+                    <div class="logo-sub">VR &bull; Android &bull; Android TV &bull; Wear OS</div>
                 </div>
             </a>
             <nav class="nav-links" aria-label="Primary navigation">
-                <a href="#apps">Apps &amp; Games</a>
+                <a href="#apps">VR &amp; Mobile</a>
+                <a href="#androidtv">Android TV</a>
                 <a href="#wearos">Wear OS</a>
                 <a href="#features">TextureSnap</a>
                 <a href="/privacy-policy.html">Privacy Policy</a>
@@ -327,38 +349,40 @@
 
     <main class="container">
         <section class="hero">
-            <div class="pill">New Releases: Zero Tick VR &bull; BidSnap &bull; PadMapper &bull; Iron Canvas VR &bull; ManualVault</div>
-            <h1>Offline-First Tools, Indie Games &amp; Wear OS Craft</h1>
-            <p>Independent studio building zero-bloat mobile instruments, 3D PBR capture studios, roguelite arcade action, and native Wear OS utilities &amp; Watch Face Format dials.</p>
+            <div class="pill">26 Live &amp; Upcoming Titles &bull; VR &bull; Mobile &bull; Foldables &bull; Android TV &bull; Wear OS</div>
+            <h1>Offline-First Tools, VR Action, Couch Party &amp; Wear OS Craft</h1>
+            <p>Independent studio building 90Hz OpenXR VR shooters &amp; boxing rings, zero-bloat hardware instruments, local Wi-Fi Android TV games, and standalone Wear OS system utilities.</p>
             <div class="btn-group">
-                <a href="#apps" class="btn btn-primary">Explore Apps &amp; Games</a>
+                <a href="#apps" class="btn btn-primary">VR, Mobile &amp; Foldable</a>
+                <a href="#androidtv" class="btn btn-secondary">Android TV Suite</a>
                 <a href="#wearos" class="btn btn-secondary">Wear OS Collection</a>
                 <a href="/privacy-policy.html" class="btn btn-secondary">Privacy Policies</a>
             </div>
         </section>
 
-        <!-- MOBILE APPS & GAMES (2x2 balanced grid) -->
+        <!-- VR, MOBILE & FOLDABLE APPS & GAMES -->
         <section id="apps">
             <div class="section-head">
                 <div>
-                    <h2>Mobile Apps &amp; Games</h2>
-                    <p>Built for Android phones &amp; tablets &mdash; fast, tactile, and privacy-respecting.</p>
+                    <h2>VR, Mobile &amp; Foldable Apps &amp; Games</h2>
+                    <p>Meta Quest &amp; Android XR titles, hardware video/display studios, and offline-first pro instruments.</p>
                 </div>
+                <span class="count-pill">12 Titles</span>
             </div>
 
             <div class="apps-grid">
                 <article class="app-card">
                     <div class="app-card-top">
-                        <img src="/assets/icons/zerotick.png" alt="Zero Tick app icon" class="app-icon">
+                        <img src="/assets/icons/zerotick.png" alt="Zero Tick VR app icon" class="app-icon">
                         <div class="app-meta">
-                            <span class="app-tag new">NEW &bull; META QUEST 90HZ F2P VR</span>
+                            <span class="app-tag new">META QUEST 90HZ VR &bull; v1.3.4</span>
                             <h3>Zero Tick</h3>
                         </div>
                     </div>
-                    <p>90Hz GoldSrc-inspired 5v5 tactical &amp; community VR shooter for Meta Quest: two-handed gunplay, Karambit knives, volumetric smoke, Deathrun, TTT, ScoutzKnivez, Surf/KZ &amp; In-VR Forge map editor.</p>
+                    <p>90Hz GoldSrc-inspired 5v5 tactical &amp; community VR shooter for Meta Quest: two-handed gunplay, Karambit Fade knives, 8-trap Deathrun gauntlets, 240m Marathon Surf/KZ, Low-G Twin Forts ScoutzKnivez, TTT, and 27-tool In-VR Forge with Community Workshop Share Codes.</p>
                     <div class="spec-list">
                         <span class="spec-chip">10 Maps &bull; 8 Modes</span>
-                        <span class="spec-chip">In-VR .GLB Forge</span>
+                        <span class="spec-chip">27-Tool VR Forge + UGC Codes</span>
                         <span class="spec-chip">Gunstock &amp; bHaptics</span>
                     </div>
                     <div class="card-actions">
@@ -368,9 +392,89 @@
 
                 <article class="app-card">
                     <div class="app-card-top">
+                        <img src="/assets/icons/ironcanvas.png" alt="Iron Canvas VR app icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag new">META QUEST &bull; ANDROID XR &bull; CROSS-PLAY</span>
+                            <h3>Iron Canvas VR</h3>
+                        </div>
+                    </div>
+                    <p>90Hz/120Hz standalone OpenXR arcade &amp; pro boxing gym featuring 9 modes, dynamic Fight Night facial impact physics &amp; ragdoll KOs, punchable 3D ring bell, 2v2 co-op, and live cross-play rings across Quest, Galaxy XR, and Android.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">Quest 2 / 3 / 3S + Galaxy XR</span>
+                        <span class="spec-chip">90 / 120Hz OpenXR</span>
+                        <span class="spec-chip">Cross-Play Rings</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.ironcanvasvr" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#ironcanvas" class="btn btn-secondary btn-sm">Privacy &amp; Data Deletion</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/uvchdmimonitor.png" alt="HDMI & UVC Monitor Studio app icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag new">NEW &bull; USB-C HDMI &amp; UVC STUDIO</span>
+                            <h3>HDMI &amp; UVC Monitor Studio</h3>
+                        </div>
+                    </div>
+                    <p>Turn your Android phone, tablet, or Android TV into a low-latency portable HDMI field monitor &amp; console screen via USB-C UVC capture cards with Luma Waveform, RGB Parade, Focus Peaking, Zebra Stripes, 3D LUTs &amp; digital USB audio passthrough.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">Waveform &amp; Focus Peaking</span>
+                        <span class="spec-chip">Anamorphic De-Squeeze</span>
+                        <span class="spec-chip">100% Local &bull; Zero Ads</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.uvchdmimonitor" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#uvchdmimonitor" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/extdisplaytuner.png" alt="External Display & AR Tuner app icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag new">NEW &bull; USB-C DP ALT-MODE &amp; AR GLASSES</span>
+                            <h3>External Display &amp; AR Tuner</h3>
+                        </div>
+                    </div>
+                    <p>Custom external monitor &amp; AR smart-glasses (XREAL, VITURE, RayNeo, Rokid) resolution, DPI density, ultrawide 21:9/32:9 scaler, and AMOLED black pocket trackpad touchpad with 15-second &amp; unplug auto-revert safety.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">Per-Display Resolution &amp; DPI</span>
+                        <span class="spec-chip">AMOLED Pocket Trackpad</span>
+                        <span class="spec-chip">Zero Internet Permission</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.extdisplaytuner" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#extdisplaytuner" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/foldableapprules.png" alt="Foldable Aspect & Split Rules app icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag new">NEW &bull; FOLDABLES &amp; TABLETS</span>
+                            <h3>Foldable Aspect &amp; Split Rules</h3>
+                        </div>
+                    </div>
+                    <p>Per-app folded cover vs. unfolded inner screen orientation locks, tabletop tent/book hinge posture rules, Shizuku full-canvas aspect ratio overrides (16:9, 4:3, 3:2, Full), and 1-tap home screen Split-Screen App Pair shortcuts.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">Fold / Unfold Posture Rules</span>
+                        <span class="spec-chip">1-Tap Split App Pairs</span>
+                        <span class="spec-chip">100% Offline</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.foldableapprules" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#foldableapprules" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
                         <img src="/assets/icons/bidsnap.png" alt="BidSnap app icon" class="app-icon">
                         <div class="app-meta">
-                            <span class="app-tag new">NEW &bull; OFFLINE-FIRST PRO TOOL</span>
+                            <span class="app-tag">OFFLINE-FIRST PRO TOOL</span>
                             <h3>BidSnap: 3-Tier Field Estimator</h3>
                         </div>
                     </div>
@@ -390,7 +494,7 @@
                     <div class="app-card-top">
                         <img src="/assets/icons/padmapper.png" alt="PadMapper app icon" class="app-icon">
                         <div class="app-meta">
-                            <span class="app-tag new">NEW &bull; 100% OFFLINE</span>
+                            <span class="app-tag">100% OFFLINE BENCH</span>
                             <h3>PadMapper: Stick &amp; Polling Test</h3>
                         </div>
                     </div>
@@ -408,28 +512,9 @@
 
                 <article class="app-card">
                     <div class="app-card-top">
-                        <img src="/assets/icons/ironcanvas.png" alt="Iron Canvas VR app icon" class="app-icon">
-                        <div class="app-meta">
-                            <span class="app-tag new">META QUEST &bull; ANDROID XR &bull; CROSS-PLAY</span>
-                            <h3>Iron Canvas VR</h3>
-                        </div>
-                    </div>
-                    <p>90Hz/120Hz standalone OpenXR arcade &amp; pro boxing gym featuring 9 modes, cartoon &amp; pro KO physics, punchable 3D ring bell, 2v2 co-op, and live cross-play rings.</p>
-                    <div class="spec-list">
-                        <span class="spec-chip">Quest 2 / 3 / 3S</span>
-                        <span class="spec-chip">90 / 120Hz OpenXR</span>
-                        <span class="spec-chip">Cross-Play Rings</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="/privacy-policy.html#ironcanvas" class="btn btn-secondary btn-sm">Privacy &amp; Data Deletion Policy</a>
-                    </div>
-                </article>
-
-                <article class="app-card">
-                    <div class="app-card-top">
                         <img src="/assets/icons/manualvault.png" alt="ManualVault app icon" class="app-icon">
                         <div class="app-meta">
-                            <span class="app-tag new">NEW &bull; 100% OFFLINE</span>
+                            <span class="app-tag">100% OFFLINE READER</span>
                             <h3>ManualVault</h3>
                         </div>
                     </div>
@@ -449,7 +534,7 @@
                     <div class="app-card-top">
                         <img src="/assets/icons/deck90.jpg" alt="Deck90 app icon" class="app-icon">
                         <div class="app-meta">
-                            <span class="app-tag new">NEW &bull; 100% OFFLINE</span>
+                            <span class="app-tag">100% OFFLINE AUDIO</span>
                             <h3>Deck90: Offline Tape Deck</h3>
                         </div>
                     </div>
@@ -469,11 +554,11 @@
                     <div class="app-card-top">
                         <img src="/assets/icons/texturesnap.png" alt="TextureSnap app icon" class="app-icon">
                         <div class="app-meta">
-                            <span class="app-tag">UPDATED v1.0.25</span>
+                            <span class="app-tag">3D PBR STUDIO &bull; ZERO ADS</span>
                             <h3>TextureSnap: 3D PBR Scanner</h3>
                         </div>
                     </div>
-                    <p>Transform physical surfaces and objects into game-ready 3D meshes, Normal/Roughness/AO PBR maps, and PoT texture atlases entirely on-device.</p>
+                    <p>Transform physical surfaces and objects into game-ready 3D meshes, Normal/Roughness/AO PBR maps, and PoT texture atlases entirely on-device with 2 free daily scans and Lifetime Pro unlock.</p>
                     <div class="spec-list">
                         <span class="spec-chip">AR Photogrammetry</span>
                         <span class="spec-chip">PBR Map Studio</span>
@@ -489,15 +574,15 @@
                     <div class="app-card-top">
                         <img src="/assets/icons/brinetycoon.png" alt="Brine Tycoon app icon" class="app-icon">
                         <div class="app-meta">
-                            <span class="app-tag new">ZERO ADS &bull; OFFLINE SIM</span>
+                            <span class="app-tag new">PHONE + WEAR OS TILE &bull; ZERO ADS</span>
                             <h3>Brine Tycoon</h3>
                         </div>
                     </div>
-                    <p>Hatch, aquascape, and breed Sea Monkeys in a living brine observatory with real-time water chemistry, 2.6x macro zoom, and selective genetics.</p>
+                    <p>Hatch, aquascape, and breed Sea Monkeys in a living brine observatory on Android &amp; standalone Wear OS smartwatches (with rotary crown zoom &amp; Brine Colony Wear OS Tile).</p>
                     <div class="spec-list">
                         <span class="spec-chip">Water Chemistry</span>
                         <span class="spec-chip">7 Legendary Species</span>
-                        <span class="spec-chip">Calm Mode</span>
+                        <span class="spec-chip">Wear OS Tile</span>
                     </div>
                     <div class="card-actions">
                         <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.brinetycoon" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
@@ -507,23 +592,16 @@
 
                 <article class="app-card">
                     <div class="app-card-top">
-                        <div class="app-icon-svg" style="background: linear-gradient(135deg, #1b1035 0%, #091d36 100%);" aria-hidden="true">
-                            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-                                <circle cx="18" cy="18" r="12" stroke="#00e5ff" stroke-width="2" stroke-dasharray="6 4"/>
-                                <polygon points="18,9 22,18 18,22 14,18" fill="#00ff88"/>
-                                <circle cx="29" cy="14" r="3" fill="#ff3b6b"/>
-                                <circle cx="8" cy="23" r="2.5" fill="#00e5ff"/>
-                            </svg>
-                        </div>
+                        <img src="/assets/icons/orbitalslice.png" alt="Orbital Slice app icon" class="app-icon">
                         <div class="app-meta">
-                            <span class="app-tag">ARCADE ROGUELITE</span>
+                            <span class="app-tag">PHONE + WEAR OS BEZEL EDITION</span>
                             <h3>Orbital Slice: Space Roguelite</h3>
                         </div>
                     </div>
-                    <p>Slice alien swarms with orbiting plasma blades using single-finger touch controls across 6 game modes, 24 augments, and 8 pilot chassis.</p>
+                    <p>Slice alien swarms with orbiting plasma blades across 6 game modes, 24 augments, and 8 pilot chassis &mdash; playable with single-finger touch on phones or rotating bezel/crown on Wear OS.</p>
                     <div class="spec-list">
                         <span class="spec-chip">6 Game Modes</span>
-                        <span class="spec-chip">Talent Lab</span>
+                        <span class="spec-chip">Wear OS Bezel Control</span>
                         <span class="spec-chip">Vector Synth OST</span>
                     </div>
                     <div class="card-actions">
@@ -534,32 +612,247 @@
             </div>
         </section>
 
-        <!-- WEAR OS SUITE (2x2 balanced grid) -->
-        <section id="wearos">
+        <!-- ANDROID TV & LIVING ROOM SUITE -->
+        <section id="androidtv">
             <div class="section-head">
                 <div>
-                    <h2>Wear OS Apps &amp; Watch Faces</h2>
-                    <p>Standalone smartwatch tools and native Watch Face Format dials.</p>
+                    <h2>Android TV &amp; Google TV Suite</h2>
+                    <p>Local Wi-Fi couch party games, remote/gamepad roguelike survival, and Leanback system tuners.</p>
                 </div>
+                <span class="count-pill">4 Titles</span>
             </div>
 
             <div class="apps-grid">
                 <article class="app-card">
                     <div class="app-card-top">
-                        <img src="/assets/icons/zerotick.png" alt="Zero Tick app icon" class="app-icon">
+                        <img src="/assets/icons/couchlinkparty.png" alt="CouchLink: TV Party Pack icon" class="app-icon">
                         <div class="app-meta">
-                            <span class="app-tag new">NEW &bull; META QUEST 90HZ F2P VR</span>
-                            <h3>Zero Tick</h3>
+                            <span class="app-tag tv">NEW &bull; ANDROID TV PARTY PACK</span>
+                            <h3>CouchLink: TV Party Pack</h3>
                         </div>
                     </div>
-                    <p>90Hz GoldSrc-inspired 5v5 tactical &amp; community VR shooter for Meta Quest: two-handed gunplay, Karambit knives, volumetric smoke, Deathrun, TTT, ScoutzKnivez, Surf/KZ &amp; In-VR Forge map editor.</p>
+                    <p>3-in-1 living-room couch party game for 2&ndash;8 players where guests scan the on-screen local Wi-Fi QR code to use any iPhone or Android browser as their controller &mdash; zero guest app installs and zero cloud servers.</p>
                     <div class="spec-list">
-                        <span class="spec-chip">10 Maps &bull; 8 Modes</span>
-                        <span class="spec-chip">In-VR .GLB Forge</span>
-                        <span class="spec-chip">Gunstock &amp; bHaptics</span>
+                        <span class="spec-chip">Fib Forge Bluffing</span>
+                        <span class="spec-chip">Sketch Sabotage Canvas</span>
+                        <span class="spec-chip">100% Local LAN Wi-Fi</span>
                     </div>
                     <div class="card-actions">
-                        <a href="/zerotick/privacy.html" class="btn btn-secondary btn-sm">Privacy &amp; Data Deletion Policy</a>
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.couchlinkparty" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#couchlinkparty" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/neonbastion.png" alt="Orbital Bastion: TV Survival icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag tv">NEW &bull; ANDROID TV ROGUELIKE</span>
+                            <h3>Orbital Bastion: TV Survival</h3>
+                        </div>
+                    </div>
+                    <p>60fps neon orbital defense survival roguelike engineered for standard 5-button TV D-pad remotes and Bluetooth gamepads, featuring 3 planetary sectors, 18 tactical augments, and procedural synth audio.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">TV Remote D-Pad + Gamepad</span>
+                        <span class="spec-chip">18 Roguelike Augments</span>
+                        <span class="spec-chip">Zero Permissions &bull; Offline</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.neonbastion" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#neonbastion" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/tvdebloatdns.png" alt="TV Debloat, RAM & Private DNS icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag tv">NEW &bull; ANDROID TV &amp; GOOGLE TV</span>
+                            <h3>TV Debloat, RAM &amp; Private DNS</h3>
+                        </div>
+                    </div>
+                    <p>Restore missing Encrypted DNS-over-TLS settings on Android TV &amp; Google TV, benchmark live Port-853 resolver latency, sweep background RAM processes, and safely disable/restore OEM bloatware via Shizuku or on-TV Wireless ADB.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">Encrypted DoT + :853 Bench</span>
+                        <span class="spec-chip">Safe OEM Debloater</span>
+                        <span class="spec-chip">100% D-Pad Native</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.tvdebloatdns" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#tvdebloatdns" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/tvdpituner.png" alt="TV DPI, Overscan & Speed Tuner icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag tv">NEW &bull; ANDROID TV DISPLAY TUNER</span>
+                            <h3>TV DPI, Overscan &amp; Speed Tuner</h3>
+                        </div>
+                    </div>
+                    <p>Calibrate UI DPI scaling, overscan bezel margins, and 0.5x/0x Window &amp; Animator transition speeds directly from your Android TV remote with Shizuku / Local Wireless ADB and automatic revert protection.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">TV DPI &amp; Overscan</span>
+                        <span class="spec-chip">0.5x Snappy Animations</span>
+                        <span class="spec-chip">Auto-Revert Failsafe</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.tvdpituner" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/tvdpituner-privacy.html" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- WEAR OS SUITE -->
+        <section id="wearos">
+            <div class="section-head">
+                <div>
+                    <h2>Wear OS Utilities &amp; Watch Faces</h2>
+                    <p>Standalone smartwatch system tools (Shizuku &amp; On-Wrist Wireless ADB) and native Watch Face Format dials.</p>
+                </div>
+                <span class="count-pill">10 Titles</span>
+            </div>
+
+            <div class="apps-grid">
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/privatednswear.png" alt="Private DNS Switcher for Wear OS icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag wear">NEW &bull; WEAR OS SECURITY UTILITY</span>
+                            <h3>Private DNS Switcher (Wear OS)</h3>
+                        </div>
+                    </div>
+                    <p>Restore RFC-7858 Encrypted DNS-over-TLS on Wear OS: 1-tap Cloudflare/Quad9/Mullvad/NextDNS switching, live TLS Port-853 handshake benchmark, hotel captive-portal Wi-Fi snooze, Wear OS Tile &amp; complications.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">Encrypted DoT (:853)</span>
+                        <span class="spec-chip">Hotel Wi-Fi Snooze</span>
+                        <span class="spec-chip">Tile &amp; Complications</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.privatednswear" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privatednswear-privacy.html" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/wearbuttonmapper.png" alt="Button & Crown Mapper for Wear OS icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag wear">NEW &bull; WEAR OS HARDWARE MAPPER</span>
+                            <h3>Button &amp; Crown Mapper (Wear OS)</h3>
+                        </div>
+                    </div>
+                    <p>Remap physical smartwatch side buttons, long-presses, double-taps, and rotary crown gestures to flashlight, media controls, voice recorder, DnD, or custom apps with Accessibility &amp; Shizuku acceleration.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">Double-Tap &amp; Hold</span>
+                        <span class="spec-chip">Shizuku + Accessibility</span>
+                        <span class="spec-chip">Zero Telemetry</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.wearbuttonmapper" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/wearbuttonmapper-privacy.html" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/heavysleeperalarm.png" alt="Heavy Sleeper Alarm for Wear OS icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag wear">NEW &bull; NO-SNOOZE WRIST ALARM</span>
+                            <h3>Heavy Sleeper Alarm (Wear OS)</h3>
+                        </div>
+                    </div>
+                    <p>No-snooze maximum-intensity tactile vibration &amp; dual-chirp wrist alarm requiring randomized pattern-lock, math challenge, or physical step-walk verification to dismiss, plus quick Tile status.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">Max Haptic + Loud Chirp</span>
+                        <span class="spec-chip">Pattern &amp; Step Dismiss</span>
+                        <span class="spec-chip">No Snooze Trap</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.heavysleeperalarm" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/heavysleeperalarm-privacy.html" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/wearsystemtuner.png" alt="Speed & Timeout Tuner: Wear OS icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag wear">NEW &bull; SHIZUKU WRIST TUNER</span>
+                            <h3>Speed &amp; Timeout Tuner: Wear OS</h3>
+                        </div>
+                    </div>
+                    <p>Unlock custom 0.25x/0.5x/0x animation scales, extended screen-on timeouts (up to 30 minutes for reading/workouts), and hidden system responsiveness toggles directly on Wear OS via Shizuku or Wireless ADB.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">0.25x / 0.5x Animations</span>
+                        <span class="spec-chip">Custom Screen Timeouts</span>
+                        <span class="spec-chip">Wear OS Tile</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.wearsystemtuner" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/wearsystemtuner-privacy.html" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/weardozedebloat.png" alt="Doze, Battery & Debloat: Wear OS icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag wear">NEW &bull; WEAR OS BATTERY SAVER</span>
+                            <h3>Doze, Battery &amp; Debloat: Wear OS</h3>
+                        </div>
+                    </div>
+                    <p>Extend multi-day smartwatch battery life with instant Deep Doze enforcement, overnight radio/tilt-to-wake profiles, background standby buckets, and reversible OEM bloatware disabling via Shizuku.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">Instant Deep Doze</span>
+                        <span class="spec-chip">Reversible Debloater</span>
+                        <span class="spec-chip">Battery Saver Profiles</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.weardozedebloat" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/weardozedebloat-privacy.html" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/wearappops.png" alt="Permission & AppOps: Wear OS icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag wear">NEW &bull; WEAR OS PRIVACY INSPECTOR</span>
+                            <h3>Permission &amp; AppOps: Wear OS</h3>
+                        </div>
+                    </div>
+                    <p>Audit and toggle hidden Wear OS AppOps &amp; runtime permissions (sensors, location, microphone, vibration, background run, wake locks) directly on your wrist powered by Shizuku.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">Live AppOps Control</span>
+                        <span class="spec-chip">Wake-Lock &amp; Sensor Audit</span>
+                        <span class="spec-chip">100% On-Device</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.wearappops" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/wearappops-privacy.html" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-card-top">
+                        <img src="/assets/icons/dpichanger.png" alt="Dpi Changer for WearOS app icon" class="app-icon">
+                        <div class="app-meta">
+                            <span class="app-tag wear">WEAR OS DISPLAY UTILITY</span>
+                            <h3>Dpi Changer for WearOS</h3>
+                        </div>
+                    </div>
+                    <p>Scale global or per-app display density directly on your smartwatch with Shizuku, Local Wireless ADB, and a 10-second safety auto-revert.</p>
+                    <div class="spec-list">
+                        <span class="spec-chip">Global &amp; Per-App DPI</span>
+                        <span class="spec-chip">Shizuku &amp; ADB</span>
+                        <span class="spec-chip">10s Auto-Revert</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.dpichangerwear" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#dpichanger" class="btn btn-secondary btn-sm">Privacy Policy</a>
                     </div>
                 </article>
 
@@ -590,21 +883,21 @@
 
                 <article class="app-card">
                     <div class="app-card-top">
-                        <img src="/assets/icons/dpichanger.png" alt="Dpi Changer for WearOS app icon" class="app-icon">
+                        <img src="/assets/icons/militarywatchface.png" alt="Tactical Field Military Watch icon" class="app-icon">
                         <div class="app-meta">
-                            <span class="app-tag wear">WEAR OS UTILITY</span>
-                            <h3>Dpi Changer for WearOS</h3>
+                            <span class="app-tag wear">WATCH FACE FORMAT</span>
+                            <h3>Tactical Field Military Watch</h3>
                         </div>
                     </div>
-                    <p>Scale global or per-app display density directly on your smartwatch with Shizuku, Local Wireless ADB, and a 10-second safety auto-revert.</p>
+                    <p>Hybrid pilot &amp; field watch face built with Google Watch Face Format featuring 5 tactical lume themes, sweeping seconds, and OPR-safe AOD.</p>
                     <div class="spec-list">
-                        <span class="spec-chip">Global &amp; Per-App DPI</span>
-                        <span class="spec-chip">Shizuku &amp; ADB</span>
-                        <span class="spec-chip">10s Auto-Revert</span>
+                        <span class="spec-chip">5 Lume Themes</span>
+                        <span class="spec-chip">Hybrid Analog + LCD</span>
+                        <span class="spec-chip">2 Complications</span>
                     </div>
                     <div class="card-actions">
-                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.dpichangerwear" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
-                        <a href="/privacy-policy.html#dpichanger" class="btn btn-secondary btn-sm">Privacy Policy</a>
+                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.militarywatchface" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get on Google Play</a>
+                        <a href="/privacy-policy.html#militarywatchface" class="btn btn-secondary btn-sm">Privacy Policy</a>
                     </div>
                 </article>
 
@@ -631,35 +924,15 @@
                         <a href="/privacy-policy.html#christmasanimated" class="btn btn-secondary btn-sm">Privacy Policy</a>
                     </div>
                 </article>
-
-                <article class="app-card">
-                    <div class="app-card-top">
-                        <img src="/assets/icons/militarywatchface.png" alt="Tactical Field Military Watch icon" class="app-icon">
-                        <div class="app-meta">
-                            <span class="app-tag wear">WATCH FACE FORMAT</span>
-                            <h3>Tactical Field Military Watch</h3>
-                        </div>
-                    </div>
-                    <p>Hybrid pilot &amp; field watch face built with Google Watch Face Format featuring 5 tactical lume themes, sweeping seconds, and OPR-safe AOD.</p>
-                    <div class="spec-list">
-                        <span class="spec-chip">5 Lume Themes</span>
-                        <span class="spec-chip">Hybrid Analog + LCD</span>
-                        <span class="spec-chip">2 Complications</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://play.google.com/store/apps/details?id=com.solidtakegames.militarywatchface" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Google Play Listing</a>
-                        <a href="/privacy-policy.html#militarywatchface" class="btn btn-secondary btn-sm">Privacy Policy</a>
-                    </div>
-                </article>
             </div>
         </section>
 
-        <!-- TEXTURESNAP DEEP-DIVE HIGHLIGHTS (4-col desktop, 2x2 tablet, 1-col mobile) -->
+        <!-- TEXTURESNAP DEEP-DIVE HIGHLIGHTS -->
         <section id="features">
             <div class="section-head">
                 <div>
                     <h2>TextureSnap Studio Highlights</h2>
-                    <p>Latest v1.0.25 production capabilities built for mobile 3D &amp; game asset workflows.</p>
+                    <p>On-device 3D photogrammetry &amp; PBR material authoring built for mobile game &amp; 3D asset workflows.</p>
                 </div>
             </div>
             <div class="features">
